@@ -438,9 +438,9 @@ function retryScan() {
 .tbl-wrap { max-height: 46vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
 .tbl { width: 100%; font-size: 12.5px; }
 .tbl th, .tbl td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
-.tbl th { position: sticky; top: 0; z-index: 1; background: #151515; color: var(--t2); font-weight: 500; white-space: nowrap; }
+.tbl th { position: sticky; top: 0; z-index: 1; background: var(--th-bg); color: var(--t2); font-weight: 500; white-space: nowrap; }
 .tbl tbody tr:last-child td { border-bottom: 0; }
-.tbl tr.on td { background: #191919; }
+.tbl tr.on td { background: var(--tr-on); }
 .tbl tr.imported:not(.on) td { opacity: .7; }
 .c-cb { width: 36px; }
 .c-title { width: 34%; min-width: 200px; }

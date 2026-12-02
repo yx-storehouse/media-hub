@@ -183,8 +183,8 @@ const acceptLabel = computed(() => ({ image: '图片', video: '视频', any: '�
 .item { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 6px; border-radius: 8px; text-align: left; }
 .item:hover:not(:disabled) { background: var(--hover); }
 .item.off { opacity: .35; }
-.ph { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: #1a1a1a; color: var(--t3); }
-.ph.dir { color: var(--t2); background: #171717; box-shadow: inset 0 0 0 1px var(--line); }
+.ph { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--panel-2); color: var(--t3); }
+.ph.dir { color: var(--t2); background: var(--nav-hover); box-shadow: inset 0 0 0 1px var(--line); }
 .ph.video { color: var(--t2); }
 .name { display: block; color: var(--t1); font-size: 12.5px; }
 .meta { color: var(--t3); font-size: 11.5px; }

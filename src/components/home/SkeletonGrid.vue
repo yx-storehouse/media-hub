@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .sk-grid .vc { cursor: default; }
-.sk { border-radius: 6px; background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { border-radius: 6px; background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .cv.sk { border-radius: 8px; }
 /* 行内块：高度由 .tt 的行高决定，和真标题一样高 */
 .sk-tt { display: inline-block; width: 70%; height: 12px; vertical-align: middle; }

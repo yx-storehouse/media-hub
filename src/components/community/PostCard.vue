@@ -290,7 +290,7 @@ function toggleFav() {
 
 <style scoped>
 .post { display: flex; gap: 11px; padding: 12px 14px 19px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color var(--dur-2) var(--ease-out); }
-.post.m-pressed { background-color: #121212; transition-duration: var(--dur-1); }
+.post.m-pressed { background-color: var(--panel-press); transition-duration: var(--dur-1); }
 .av { flex: none; width: 44px; height: 44px; border-radius: 50%; filter: var(--media); }
 .av-l { flex: none; align-self: flex-start; border-radius: 50%; }
 .av-l .av, a.nm-l { transition: opacity var(--dur-2) var(--ease-out); }
@@ -343,6 +343,7 @@ function toggleFav() {
   background: rgba(40, 40, 40, .55);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
+  color: #fff;
 }
 .md .pl svg { width: 25px; height: 25px; margin-left: 3px; }
 .md .dur { right: 11px; bottom: 11px; height: 19px; background: rgba(0, 0, 0, .35); font-size: 12px; line-height: 19px; }
@@ -382,11 +383,11 @@ function toggleFav() {
     border-bottom: 0;
     border-radius: 16px;
     background-color: var(--panel);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+    box-shadow: inset 0 0 0 1px var(--bdr-sm);
   }
   /* 卡片之间 12px；长列表里前一张换成了占位（WinList 的 .wl-ph，高度里已经含它自己的间距）也一样 */
   .post + .post, .wl-ph + .post { margin-top: 12px; }
-  .post.m-pressed { background-color: #171717; }
+  .post.m-pressed { background-color: var(--panel-hover); }
   .meta { gap: 6px; height: 22px; }
   .nm { font-weight: 600; }
   .go { display: none; }
@@ -412,15 +413,15 @@ function toggleFav() {
 @media (min-width: 1024px) and (hover: hover) {
   /* 悬停：底色亮一档、描边也亮一点（指针在文字上时也看得出来）；按下时再暗回一点 */
   .post { transition: background-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
-  .post:hover { background-color: #191919; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); }
-  .post.m-pressed { background-color: #151515; }
+  .post:hover { background-color: var(--panel-hover-2); box-shadow: inset 0 0 0 1px var(--bdr-card); }
+  .post.m-pressed { background-color: var(--panel-press); }
   .av-l:hover .av { opacity: .85; }
   .nm-l:hover .nm { text-decoration: underline; text-underline-offset: 3px; }
   .md > :deep(img), .tn > :deep(img) { transition: opacity var(--dur-3) var(--ease-out), filter var(--dur-3) var(--ease-out), transform var(--dur-4) var(--ease-out); }
   .md > :deep(img.now), .tn > :deep(img.now) { transition: transform var(--dur-4) var(--ease-out); }
   .md-b:hover .md > :deep(img.on), .tn-b:hover .tn > :deep(img.on) { transform: scale(1.03); }
   .md-b:hover .pl { background: rgba(20, 20, 20, .72); transform: scale(1.06); }
-  button.ai:hover { background: rgba(255, 255, 255, .08); color: var(--t3); }
+  button.ai:hover { background: var(--ghost-hover); color: var(--t3); }
   button.ai.on:hover { color: var(--accent); }
 }
 </style>

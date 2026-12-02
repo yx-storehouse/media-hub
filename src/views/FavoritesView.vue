@@ -399,14 +399,14 @@ onBeforeUnmount(() => {
   z-index: 1;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .65));
 }
-.tp b { position: relative; z-index: 1; min-width: 0; overflow: hidden; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.tp span { position: relative; z-index: 1; flex: none; margin-left: auto; padding-left: 6px; font-size: 11px; opacity: .78; }
+.tp b { position: relative; z-index: 1; min-width: 0; overflow: hidden; color: #fff; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.tp span { position: relative; z-index: 1; flex: none; margin-left: auto; padding-left: 6px; color: #fff; font-size: 11px; opacity: .78; }
 
-.em-ic { width: 34px; height: 34px; margin: 0 auto 12px; color: #4a4a4a; stroke-width: 1.6; }
+.em-ic { width: 34px; height: 34px; margin: 0 auto 12px; color: var(--t-em); stroke-width: 1.6; }
 .em-sub { margin-top: 6px; padding: 0 30px; color: var(--t-sub); font-size: 12px; line-height: 18px; }
 
 /* ---- 骨架 ---- */
-.sk { border-radius: 6px; background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { border-radius: 6px; background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .tp.sk { border-radius: 10px; }
 @keyframes sk { 50% { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) {

@@ -232,7 +232,7 @@ function chooseTab(id) {
 }
 .sbox svg { width: 14px; height: 14px; color: var(--t2); stroke-width: 2.4; }
 /* 按下的那一帧就亮一点（m-hold 加的 .m-pressed），松手淡回去 */
-.sbox.m-pressed { background: #202020; transition-duration: var(--dur-1); }
+.sbox.m-pressed { background: var(--field-press); transition-duration: var(--dur-1); }
 .hi {
   position: relative;
   display: flex;
@@ -288,8 +288,8 @@ function chooseTab(id) {
   justify-content: flex-end;
   width: 62px;
   padding-right: 14px;
-  background: linear-gradient(90deg, rgba(10, 10, 10, 0), var(--bg) 42%);
-  color: #d4d4d4;
+  background: linear-gradient(90deg, var(--bg-0), var(--bg) 42%);
+  color: var(--t-more);
 }
 .tabs .more svg { width: 19px; height: 19px; transition: transform var(--dur-2) var(--ease-spring); }
 .tabs .more.m-pressed svg { transform: scale(var(--press-scale-sm)); transition: transform var(--dur-1) var(--ease-out); }
@@ -341,7 +341,7 @@ function chooseTab(id) {
 }
 @media (min-width: 1024px) and (hover: hover) {
   .tabs .more { transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out); }
-  .tabs .more:hover { background: #1f1f1f; color: var(--t3); }
+  .tabs .more:hover { background: var(--chip-hover); color: var(--t3); }
   .tab:not(.on):hover { color: var(--t3); }
 }
 </style>

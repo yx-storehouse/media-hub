@@ -11,5 +11,5 @@ export function quietArt(seed) {
   const angle = 115 + (h % 60)
   const x = 12 + ((h >>> 6) % 72)
   const y = 18 + ((h >>> 13) % 46)
-  return `radial-gradient(circle at ${x}% ${y}%, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 58%), linear-gradient(${angle}deg, #2b2b2b, #151515 72%)`
+  return `radial-gradient(circle at ${x}% ${y}%, var(--art-glow, rgba(255, 255, 255, .13)), rgba(255, 255, 255, 0) 58%), linear-gradient(${angle}deg, var(--art-a, #2b2b2b), var(--art-b, #151515) 72%)`
 }

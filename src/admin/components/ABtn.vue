@@ -75,21 +75,21 @@ const blockIfOff = e => { if (off.value) { e.preventDefault(); e.stopImmediatePr
   user-select: none;
   transition: background .12s, border-color .12s, color .12s, opacity .12s;
 }
-.a-btn:hover:not(.is-disabled) { border-color: #474747; background: var(--hover); }
-.a-btn:active:not(.is-disabled) { background: #262626; }
+.a-btn:hover:not(.is-disabled) { border-color: var(--line-hover); background: var(--hover); }
+.a-btn:active:not(.is-disabled) { background: var(--chip-2); }
 .a-btn.sm { gap: 4px; height: 26px; padding: 0 9px; font-size: 12.5px; }
 .a-btn.icon-only { width: 32px; padding: 0; }
 .a-btn.sm.icon-only { width: 26px; }
 
 .a-btn.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; }
-.a-btn.primary:hover:not(.is-disabled) { border-color: #dcdcdc; background: #dcdcdc; }
-.a-btn.primary:active:not(.is-disabled) { background: #c8c8c8; }
+.a-btn.primary:hover:not(.is-disabled) { border-color: var(--accent-hover); background: var(--accent-hover); }
+.a-btn.primary:active:not(.is-disabled) { background: var(--accent-active); }
 
 .a-btn.ghost { border-color: transparent; background: transparent; color: var(--t2); }
 .a-btn.ghost:hover:not(.is-disabled) { border-color: transparent; background: var(--hover); color: var(--t1); }
 
-.a-btn.danger { border-color: rgba(255, 107, 107, .35); background: rgba(255, 107, 107, .08); color: var(--danger); }
-.a-btn.danger:hover:not(.is-disabled) { border-color: rgba(255, 107, 107, .6); background: rgba(255, 107, 107, .16); }
+.a-btn.danger { border-color: var(--danger-bdr); background: var(--danger-bg); color: var(--danger); }
+.a-btn.danger:hover:not(.is-disabled) { border-color: var(--danger-bdr-hi); background: var(--danger-bg-hover); }
 
 .a-btn.is-disabled { opacity: .45; cursor: not-allowed; }
 .a-btn.is-loading { opacity: .75; cursor: progress; }

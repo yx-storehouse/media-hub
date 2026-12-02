@@ -52,7 +52,7 @@ export const icons = {
   history: s('<circle cx="12" cy="12" r="9.4"/><path d="M12 6.8V12l3.2 2.2" stroke-width="2.2"/>'),
   library: s('<rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.4"/><path d="M8.6 4.6v14.8M15.4 4.6v14.8M2.6 9.6h4M2.6 14.4h4M17.4 9.6h4M17.4 14.4h4" stroke-width="1.8"/>'),
   flame: { box: '0 0 24 28', body: '<path d="M12.6 1.2c.7 4.6 6.8 7.4 7.2 14.2a8 8 0 0 1-15.9.9C3.7 13 5 11 6.7 9.3c.2 2.1 1.1 3.3 2.2 4 .1-5.2 1.6-9.6 3.7-12.1z" fill="currentColor"/>' },
-  verified: f('<path d="M12 1.6l2.5 1.7 3-.2 1.3 2.7 2.7 1.3-.2 3L22.9 12l-1.6 2.5.2 3-2.7 1.3-1.3 2.7-3-.2L12 22.9l-2.5-1.6-3 .2-1.3-2.7-2.7-1.3.2-3L1.1 12l1.6-2.5-.2-3 2.7-1.3 1.3-2.7 3 .2z" fill="#fff"/><path d="m7.6 12.3 3 3 5.8-6" fill="none" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'),
+  verified: f('<path d="M12 1.6l2.5 1.7 3-.2 1.3 2.7 2.7 1.3-.2 3L22.9 12l-1.6 2.5.2 3-2.7 1.3-1.3 2.7-3-.2L12 22.9l-2.5-1.6-3 .2-1.3-2.7-2.7-1.3.2-3L1.1 12l1.6-2.5-.2-3 2.7-1.3 1.3-2.7 3 .2z" fill="var(--accent)"/><path d="m7.6 12.3 3 3 5.8-6" fill="none" stroke="var(--on-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'),
 
   /* bottom tab bar: outline + filled (active) */
   tHome: s('<path d="M3.6 11.2 12 3.6l8.4 7.6M5.6 9.8V20a1 1 0 0 0 1 1h3.4v-5.4h4V21h3.4a1 1 0 0 0 1-1V9.8"/>'),
@@ -96,5 +96,9 @@ export const icons = {
   keyboard: s('<rect x="2.5" y="5.5" width="19" height="13" rx="2.4"/><path d="M6.5 9.5h.01M10 9.5h.01M14 9.5h.01M17.5 9.5h.01M6.5 13h.01M17.5 13h.01M10 13h4" stroke-width="2.2"/>'),
 
   /* creator page: 图集角标（叠在一起的两张图，前面一张实心）。用在很小的角标上，所以是实心的 */
-  images: f('<path d="M7.6 3.4h9.8a3.2 3.2 0 0 1 3.2 3.2v9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="3.4" y="7.4" width="13.2" height="13.2" rx="2.8" fill="currentColor"/>')
+  images: f('<path d="M7.6 3.4h9.8a3.2 3.2 0 0 1 3.2 3.2v9.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="3.4" y="7.4" width="13.2" height="13.2" rx="2.8" fill="currentColor"/>'),
+
+  /* theme toggle */
+  sun: s('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>'),
+  moon: s('<path d="M20.4 14.8A8.5 8.5 0 1 1 9.2 3.6a6.6 6.6 0 0 0 11.2 11.2z"/>')
 }

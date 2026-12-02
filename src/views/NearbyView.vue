@@ -143,7 +143,7 @@ watch(isDesktop, () => nextTick(edge.refresh))
   -webkit-box-orient: vertical;
 }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.tags span { height: 18px; padding: 0 7px; border-radius: 4px; background: #1e1e1e; color: var(--t2); font-size: 11px; line-height: 18px; }
+.tags span { height: 18px; padding: 0 7px; border-radius: 4px; background: var(--soft); color: var(--t2); font-size: 11px; line-height: 18px; }
 .ft { display: flex; align-items: center; justify-content: space-between; margin-top: auto; color: var(--t2); font-size: 12px; }
 .ft b { color: var(--accent); font-size: 14px; font-weight: 600; }
 .ft .pin { display: inline; width: 12px; height: 12px; margin-right: 3px; vertical-align: -2px; }
@@ -158,7 +158,7 @@ watch(isDesktop, () => nextTick(edge.refresh))
  * 筛选项：和真的胶囊一样高、两个字那么宽；列表：和真的一行一样大（方图 + 标题、标签、距离三条）。
  * nb-late：满 0.25 秒还没换成内容才淡入（本地接口几十毫秒就回来，直接从空白换成内容，不先闪一下骨架）
  */
-.sk { background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .chip.sk { width: 56px; box-shadow: none; }
 /* 骨架不接鼠标、手指（桌面上不出悬停底色） */
 .nb-late { pointer-events: none; }
@@ -219,7 +219,7 @@ watch(isDesktop, () => nextTick(edge.refresh))
 @media (min-width: 1024px) and (hover: hover) {
   /* 悬停：底色亮一档、再描一圈很淡的边（生成的占位图不会放大，光靠底色看不出来）；底色停在标签底色（#1e1e1e）下面，标签不融进去 */
   .nb-item { transition: background-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
-  .nb-item:hover { background: #181818; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+  .nb-item:hover { background: var(--panel-hover); box-shadow: inset 0 0 0 1px var(--bdr); }
   .nb-item .cv > :deep(img) { transition: opacity var(--dur-3) var(--ease-out), filter var(--dur-3) var(--ease-out), transform var(--dur-4) var(--ease-out); }
   .nb-item .cv > :deep(img.now) { transition: transform var(--dur-4) var(--ease-out); }
   .nb-item:hover .cv > :deep(img) { transform: scale(1.03); }

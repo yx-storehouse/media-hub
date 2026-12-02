@@ -74,7 +74,7 @@ function onClick(e) {
   .vc-meta {
     margin-top: 4px;
     overflow: hidden;
-    color: #7a7a7a;
+    color: var(--t-meta);
     font-size: 13px;
     line-height: 18px;
     white-space: nowrap;

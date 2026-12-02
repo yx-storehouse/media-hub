@@ -97,22 +97,22 @@ function go(dir) {
   width: 72px;
   pointer-events: none;
 }
-.hsa.l { left: 0; justify-content: flex-start; background: linear-gradient(90deg, var(--bg) 40%, rgba(10, 10, 10, 0)); }
-.hsa.r { right: 0; justify-content: flex-end; background: linear-gradient(270deg, var(--bg) 40%, rgba(10, 10, 10, 0)); }
+.hsa.l { left: 0; justify-content: flex-start; background: linear-gradient(90deg, var(--bg) 40%, var(--bg-0)); }
+.hsa.r { right: 0; justify-content: flex-end; background: linear-gradient(270deg, var(--bg) 40%, var(--bg-0)); }
 .hsa button {
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #1f1f1f;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+  background: var(--chip-hover);
+  box-shadow: inset 0 0 0 1px var(--bdr);
   color: var(--t3);
   pointer-events: auto;
   transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
 }
 .hsa button svg { width: 16px; height: 16px; stroke-width: 2.4; }
 @media (hover: hover) {
-  .hsa button:hover { background: #2a2a2a; color: var(--t1); }
+  .hsa button:hover { background: var(--ctrl-hover); color: var(--t1); }
 }
 </style>

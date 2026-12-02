@@ -253,8 +253,8 @@ defineExpose({ focus: () => trigger.value?.focus(), open: openPop, close })
 .caret { color: var(--t3); transition: transform .15s; }
 .trigger.clearable .caret { position: absolute; right: 10px; }
 .open .caret { transform: rotate(180deg); }
-.clear { position: absolute; top: 50%; right: 28px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #2a2a2a; color: var(--t2); transform: translateY(-50%); }
-.clear:hover { background: #3a3a3a; color: var(--t1); }
+.clear { position: absolute; top: 50%; right: 28px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--chip-3); color: var(--t2); transform: translateY(-50%); }
+.clear:hover { background: var(--chip-3-hover); color: var(--t1); }
 .sm .clear { right: 26px; width: 16px; height: 16px; }
 
 .sel-pop {
@@ -266,7 +266,7 @@ defineExpose({ focus: () => trigger.value?.focus(), open: openPop, close })
   overflow: hidden;
   border: 1px solid var(--line-2);
   border-radius: 8px;
-  background: #171717;
+  background: var(--bar-bg);
   box-shadow: var(--shadow);
 }
 .search { display: flex; flex: none; align-items: center; gap: 6px; padding: 0 10px; border-bottom: 1px solid var(--line); color: var(--t3); }

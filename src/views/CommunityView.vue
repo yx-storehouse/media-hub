@@ -481,7 +481,7 @@ ensure(active.value)
 .cm-tabs .ct-tab.on::after { content: none; }
 .cm-bar { bottom: -6px; height: 3px; border-radius: 2px; background: var(--accent); }
 .ct-search { transition: background-color var(--dur-1) var(--ease-out); }
-.ct-search:active { background: #1e1e1e; }
+.ct-search:active { background: var(--soft); }
 
 .cm-empty { padding: 84px 32px 40px; text-align: center; }
 .cm-empty .t { color: var(--t1); font-size: 16px; font-weight: 600; line-height: 23px; }
@@ -521,7 +521,7 @@ ensure(active.value)
     height: 36px;
     border-radius: 50%;
     background: var(--chip);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+    box-shadow: inset 0 0 0 1px var(--bdr);
     color: var(--t2);
     transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
   }
@@ -541,7 +541,7 @@ ensure(active.value)
   .community .pad-b { height: 40px; }
 }
 @media (min-width: 1024px) and (hover: hover) {
-  .cm-reload:not(:disabled):hover { background: #1f1f1f; color: var(--t3); }
+  .cm-reload:not(:disabled):hover { background: var(--chip-hover); color: var(--t3); }
   .cm-btn:hover { opacity: .88; }
 }
 </style>

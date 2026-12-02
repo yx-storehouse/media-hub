@@ -91,6 +91,7 @@ function tok() {
   const t = {
     d1: ms('--dur-1', 120), d2: ms('--dur-2', 200), d3: ms('--dur-3', 280),
     pressSm: num('--press-scale-sm', 0.88),
+    labelOff: num('--tb-off', 0.53),
     curve: { out, inout },
     ease: { out: bezier(...out), inout: bezier(...inout) }
   }
@@ -301,7 +302,7 @@ const C_PRESS = v => ({ transform: `translate3d(0, ${fmt(v.y, 3)}px, 0) scale(${
 const C_LINE = v => ({ transform: `scale(${fmt(v.s)})`, opacity: String(fmt(clamp01(v.o))) })   // 描边图标
 const C_FILL = v => ({ transform: `scale(${fmt(0.45 + 0.55 * v.p)})`, opacity: String(fmt(clamp01(v.p / FILL_KNOT))) }) // 实心图标
 const C_OP = v => ({ opacity: String(fmt(clamp01(v.o))) })                                       // 文字、整格
-const LABEL_OFF = 0.53 // 白字 .53 叠在 #0a0a0a 上正好是 --t2（#8c8c8c）
+const labelOff = () => tok().labelOff // 未选中文字透明度（读 CSS --tb-off，深色 .53 / 浅色 .64）
 
 /*
  * ---- 光点：中心一根弹簧 + 跟着速度走的拉伸（数值积分，1ms 一个点）----
@@ -457,7 +458,7 @@ export function createTabMotion(nav, sel) {
       press: new Channel(it.querySelector('.tb-ic'), C_PRESS, { s: 1, y: 0 }),
       line: new Channel(it.querySelector('.tb-o'), C_LINE, { s: 1, o: on ? 0 : 1 }),
       fill: new Channel(it.querySelector('.tb-f'), C_FILL, { p: on ? 1 : 0 }, { p: [FILL_KNOT] }),
-      label: new Channel(it.querySelector('.tb-l'), C_OP, { o: on ? 1 : LABEL_OFF }),
+      label: new Channel(it.querySelector('.tb-l'), C_OP, { o: on ? 1 : labelOff() }),
       item: new Channel(it, C_OP, { o: 1 })
     }
   })
@@ -473,7 +474,7 @@ export function createTabMotion(nav, sel) {
       c.press.snap({ s: 1, y: 0 })
       c.line.snap({ s: 1, o: on ? 0 : 1 })
       c.fill.snap({ p: on ? 1 : 0 })
-      c.label.snap({ o: on ? 1 : LABEL_OFF })
+      c.label.snap({ o: on ? 1 : labelOff() })
       c.item.snap({ o: 1 })
     })
     dot.snap(i)
@@ -499,7 +500,7 @@ export function createTabMotion(nav, sel) {
     }
   }
   function label(i, on) {
-    ch[i].label.go({ o: st => tween(st, on ? 1 : LABEL_OFF, tok().d2, 'out') })
+    ch[i].label.go({ o: st => tween(st, on ? 1 : labelOff(), tok().d2, 'out') })
   }
 
   return {

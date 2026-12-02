@@ -86,9 +86,9 @@ function onClick(e) {
 }
 @media (min-width: 1024px) and (hover: hover) {
   .rv { transition: background-color var(--dur-2) var(--ease-out); }
-  .rv:hover { background: #151515; }
+  .rv:hover { background: var(--panel); }
   .rv-by { transition: color var(--dur-2) var(--ease-out); }
-  .rv:hover .rv-by { color: #a6a6a6; }
+  .rv:hover .rv-by { color: var(--tag); }
   /* 封面照片在自己的圆角里放大一点（缓存里直接显示的图 .now 也要这段过渡；占位图不动） */
   .rv-cv :deep(img) { transition: opacity var(--dur-3) var(--ease-out), filter var(--dur-3) var(--ease-out), transform var(--dur-4) var(--ease-out); }
   .rv-cv :deep(img.now) { transition: transform var(--dur-4) var(--ease-out); }

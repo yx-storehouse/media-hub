@@ -144,7 +144,7 @@
  */
 .page.pg-fwd-enter-active, .page.pg-back-leave-active {
   z-index: var(--z-page-top);
-  box-shadow: -1px 0 0 rgba(255, 255, 255, .07), -16px 0 40px rgba(0, 0, 0, .6);
+  box-shadow: var(--page-shadow);
 }
 /* 推入时的挡板：贴着新页左边缘往左伸出一屏宽，盖住还露在外面的旧页，接住转场途中落在旧页上的点按 */
 .page.pg-fwd-enter-active::before {
@@ -259,8 +259,8 @@
  * 「减少动态效果」时停在没有高光的静止状态。
  */
 .m-shimmer {
-  background-color: #161616;
-  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .055) 50%, rgba(255, 255, 255, 0) 70%);
+  background-color: var(--sk);
+  background-image: linear-gradient(100deg, transparent 30%, var(--shimmer-hi) 50%, transparent 70%);
   background-repeat: no-repeat;
   background-size: 200% 100%;
   background-position: -50% 0; /* 不动时高光在框外 */
@@ -280,8 +280,8 @@
   top: 100%; /* 正好压在顶栏自己的底边线上 */
   z-index: 5;
   height: 14px;
-  border-top: 1px solid rgba(255, 255, 255, .09);
-  background: linear-gradient(rgba(0, 0, 0, .42), rgba(0, 0, 0, 0));
+  border-top: 1px solid var(--edge-line);
+  background: linear-gradient(var(--edge-shadow), rgba(0, 0, 0, 0));
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-3) var(--ease-out);

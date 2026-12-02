@@ -135,7 +135,7 @@ async function onFiles(ev) {
 .col-in { display: flex; flex-direction: column; gap: 4px; }
 .ops { display: flex; flex: none; gap: 0; }
 .add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; border: 1px dashed var(--line-2); border-radius: 6px; color: var(--t2); }
-.add:hover:not(:disabled) { border-color: #555; color: var(--t1); }
+.add:hover:not(:disabled) { border-color: var(--line-dash-hover); color: var(--t1); }
 .add:disabled { opacity: .5; }
 .mono { font-family: var(--mono); font-size: 12.5px; }
 </style>

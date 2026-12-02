@@ -60,9 +60,9 @@ const iconSize = computed(() => {
 </template>
 
 <style scoped>
-.thumb { position: relative; flex: none; overflow: hidden; border-radius: 6px; background: #1a1a1a; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); }
+.thumb { position: relative; flex: none; overflow: hidden; border-radius: 6px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--bdr-faint); }
 .thumb.round { border-radius: 50%; }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .15s; }
 .thumb.loaded img { opacity: 1; }
-.ph { position: absolute; inset: 0; display: grid; place-items: center; color: #4a4a4a; }
+.ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ph-ic); }
 </style>

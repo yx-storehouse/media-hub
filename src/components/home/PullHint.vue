@@ -42,8 +42,8 @@ const style = computed(() => (props.pull.on ? { transform: `translate3d(-50%, ${
   height: 28px;
   padding: 0 14px 0 11px;
   border-radius: 14px;
-  background: rgba(30, 30, 30, .92);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+  background: var(--pull-bg);
+  box-shadow: var(--pull-shadow);
   color: var(--t1);
   font-size: 13px;
   white-space: nowrap;

@@ -7,7 +7,7 @@ html, body { height: 100%; }
  */
 html { touch-action: manipulation; }
 body {
-  background: #000;
+  background: var(--body-bg);
   color: var(--t1);
   font: 14px/1.4 var(--font);
   overflow: hidden;
@@ -104,11 +104,11 @@ img { display: block; }
   #app { max-width: none; box-shadow: none; }
   .page { top: var(--desk-top); left: var(--desk-side); }
   /* 竖向滚动容器显示细的深色滚动条（鼠标拖得到，平时不抢眼） */
-  .scroll { scrollbar-width: thin; scrollbar-color: #2e2e2e transparent; }
+  .scroll { scrollbar-width: thin; scrollbar-color: var(--sb) transparent; }
   .scroll::-webkit-scrollbar { display: block; width: 10px; height: 10px; }
   .scroll::-webkit-scrollbar-track, .scroll::-webkit-scrollbar-corner { background: transparent; }
-  .scroll::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background: #2e2e2e padding-box; }
-  .scroll::-webkit-scrollbar-thumb:hover { background-color: #474747; }
+  .scroll::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background: var(--sb) padding-box; }
+  .scroll::-webkit-scrollbar-thumb:hover { background-color: var(--sb-hover); }
   /* 手机才有的东西（页面自己的顶栏、手机专用按钮）：桌面上整个藏起来 */
   .m-only { display: none !important; }
 }

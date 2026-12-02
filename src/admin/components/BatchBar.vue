@@ -62,8 +62,8 @@ onBeforeUnmount(() => { ro?.disconnect(); setBottomInset(key, 0) })
   padding: 10px 12px 10px 16px;
   border: 1px solid var(--line-2);
   border-radius: 10px;
-  background: #1a1a1a;
-  box-shadow: 0 -8px 30px rgba(0, 0, 0, .5);
+  background: var(--bar-bg);
+  box-shadow: var(--bar-shadow);
 }
 .cnt { color: var(--t2); white-space: nowrap; }
 .cnt b { color: var(--t1); }

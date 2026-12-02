@@ -1291,6 +1291,15 @@ defineExpose({ userToggle, seekBy })
 
 <style scoped>
 .sv {
+  /* 短视频画框始终是暗色影院画面，浮在视频上的图标、连播开关、倍速菜单不随浅色主题反黑 */
+  --accent: #ffffff;
+  --on-accent: #0a0a0a;
+  --t1: #ffffff;
+  --t2: #8c8c8c;
+  --t3: #e6e6e6;
+  --line: #1c1c1c;
+  --chip: #161616;
+  --opt: #242424;
   position: relative;
   height: 100%;
   overflow: hidden;

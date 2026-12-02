@@ -1264,12 +1264,24 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .player {
+  /* 播放器始终是暗色影院画面，内部浮层、设置小面板与焦点框不随浅色主题反黑 */
+  --accent: #ffffff;
+  --on-accent: #0a0a0a;
+  --t1: #ffffff;
+  --t2: #8c8c8c;
+  --t3: #e6e6e6;
+  --line: #1c1c1c;
+  --chip: #161616;
+  --opt: #242424;
+  --sw-off: #333333;
+  --bdr-sm: rgba(255, 255, 255, .06);
   position: relative;
   flex: none;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #000;
+  color: #fff;
   user-select: none;
   -webkit-user-select: none;
 }

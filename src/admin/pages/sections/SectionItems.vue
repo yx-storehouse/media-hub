@@ -258,7 +258,7 @@ defineExpose({ save })
         <AIcon name="info" :size="14" />
         <span>
           前台「推荐」页每个分区一次显示<b>首屏数量</b>（当前 {{ size }} 个）的视频，点「换一批」按批次轮换。
-          每批只显示排在最前面的 {{ size }} 个<b>已发布</b>视频（白色序号），其余是候补；草稿和已下架的视频在前台不会显示。
+          每批只显示排在最前面的 {{ size }} 个<b>已发布</b>视频（高亮序号），其余是候补；草稿和已下架的视频在前台不会显示。
         </span>
       </p>
 
@@ -339,20 +339,20 @@ defineExpose({ save })
 .items-hd { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; background: var(--panel); }
 .hd-top { flex-wrap: wrap; min-height: 46px; padding: 7px 12px 7px 16px; }
 .hd-t { font-weight: 600; }
-.dirty { height: 18px; padding: 0 6px; border-radius: 9px; background: rgba(227, 179, 65, .12); color: var(--warn); font-size: 11px; line-height: 18px; }
+.dirty { height: 18px; padding: 0 6px; border-radius: 9px; background: var(--warn-bg); color: var(--warn); font-size: 11px; line-height: 18px; }
 
 .tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; padding: 0 12px; }
 .tab { display: flex; align-items: center; margin-bottom: -1px; border: 1px solid transparent; border-bottom: 0; border-radius: 7px 7px 0 0; color: var(--t2); }
 .tab:hover { background: var(--hover); color: var(--t1); }
 .tab.on { border-color: var(--line); background: var(--bg); color: var(--t1); box-shadow: inset 0 2px 0 var(--accent); }
-.tab.over { background: #262626; color: var(--t1); box-shadow: inset 0 0 0 1px var(--accent); }
+.tab.over { background: var(--chip-2); color: var(--t1); box-shadow: inset 0 0 0 1px var(--accent); }
 .tab-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 12px; color: inherit; font-weight: 500; white-space: nowrap; }
-.cnt { min-width: 20px; height: 17px; padding: 0 5px; border-radius: 9px; background: #262626; color: var(--t2); font-size: 11px; line-height: 17px; text-align: center; }
-.cnt.warn { background: rgba(227, 179, 65, .14); color: var(--warn); }
+.cnt { min-width: 20px; height: 17px; padding: 0 5px; border-radius: 9px; background: var(--chip-2); color: var(--t2); font-size: 11px; line-height: 17px; text-align: center; }
+.cnt.warn { background: var(--warn-bg); color: var(--warn); }
 .tab-x { display: grid; place-items: center; width: 22px; height: 22px; margin-right: 4px; border-radius: 5px; color: var(--t3); }
-.tab-x:hover { background: rgba(255, 107, 107, .14); color: var(--danger); }
+.tab-x:hover { background: var(--danger-bg-hover); color: var(--danger); }
 .tab-add { display: inline-flex; align-items: center; gap: 4px; height: 30px; margin-bottom: 2px; padding: 0 10px; border: 1px dashed var(--line-2); border-radius: 6px; color: var(--t2); white-space: nowrap; }
-.tab-add:hover:not(:disabled) { border-color: #555; color: var(--t1); }
+.tab-add:hover:not(:disabled) { border-color: var(--line-dash-hover); color: var(--t1); }
 .tab-add:disabled { opacity: .45; }
 
 .items-bd { padding: 14px 16px 18px; background: var(--bg); border-radius: 0 0 var(--radius) var(--radius); }
@@ -375,7 +375,7 @@ defineExpose({ save })
 .vc.drop-after::after { right: -8px; }
 
 .vc-media { position: relative; }
-.vc-no { position: absolute; top: 5px; left: 5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: rgba(0, 0, 0, .6); color: var(--t2); font-size: 11.5px; line-height: 20px; text-align: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.vc-no { position: absolute; top: 5px; left: 5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: rgba(0, 0, 0, .6); color: #ddd; font-size: 11.5px; line-height: 20px; text-align: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
 .vc-no.on { background: var(--accent); color: var(--on-accent); font-weight: 700; box-shadow: none; }
 .vc-big { position: absolute; top: 5px; left: 32px; height: 20px; }
 .vc-dur { position: absolute; right: 5px; bottom: 5px; padding: 0 4px; border-radius: 3px; background: rgba(0, 0, 0, .65); color: #ddd; font-size: 11px; line-height: 16px; }

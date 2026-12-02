@@ -163,12 +163,12 @@ defineExpose({ requestClose })
 }
 .a-hd { display: flex; flex: none; align-items: center; gap: 10px; height: 54px; padding: 0 12px 0 22px; border-bottom: 1px solid var(--line); }
 .a-title { min-width: 0; overflow: hidden; font-size: 15px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
-.dirty { flex: none; height: 18px; padding: 0 6px; border-radius: 9px; background: rgba(227, 179, 65, .12); color: var(--warn); font-size: 11px; line-height: 18px; }
+.dirty { flex: none; height: 18px; padding: 0 6px; border-radius: 9px; background: var(--warn-bg); color: var(--warn); font-size: 11px; line-height: 18px; }
 .a-x { display: grid; flex: none; place-items: center; width: 30px; height: 30px; margin-left: auto; border-radius: 6px; color: var(--t2); }
 .a-x:hover:not(:disabled) { background: var(--hover); color: var(--t1); }
 .a-x:disabled { opacity: .4; }
 .a-body { flex: 1; min-height: 0; padding: 20px 22px 28px; overflow-y: auto; overscroll-behavior: contain; }
-.a-ft { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 22px; border-top: 1px solid var(--line); background: #141414; }
+.a-ft { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 22px; border-top: 1px solid var(--line); background: var(--ft-bg); }
 .kb-hint { margin-right: auto; color: var(--t3); font-size: 12px; }
 
 .a-drawer-enter-active, .a-drawer-leave-active { transition: opacity .2s; }

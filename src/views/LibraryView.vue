@@ -122,10 +122,10 @@ onBeforeUnmount(saveSnapshot)
   z-index: 1;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .65));
 }
-.cat b { position: relative; z-index: 1; font-size: 14px; font-weight: 700; }
-.cat span { position: relative; z-index: 1; margin-left: auto; font-size: 11px; opacity: .78; }
+.cat b { position: relative; z-index: 1; color: #fff; font-size: 14px; font-weight: 700; }
+.cat span { position: relative; z-index: 1; margin-left: auto; color: #fff; font-size: 11px; opacity: .78; }
 /* 骨架：和卡片一样大的灰块 */
-.cat.sk { position: relative; background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.cat.sk { position: relative; background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .cat.sk::before { content: none; }
 @keyframes sk { 50% { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) {

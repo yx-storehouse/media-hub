@@ -364,9 +364,9 @@ const optionText = f => {
   .types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .type { position: relative; display: flex; align-items: flex-start; gap: 10px; min-height: 66px; padding: 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel-2); text-align: left; transition: border-color .12s, background .12s; }
-.type:hover { border-color: #4a4a4a; background: var(--hover); }
-.type.on { border-color: var(--accent); background: #1d1d1d; box-shadow: inset 0 0 0 1px var(--accent); }
-.t-ico { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #232323; color: var(--t1); }
+.type:hover { border-color: var(--line-hover); background: var(--hover); }
+.type.on { border-color: var(--accent); background: var(--tr-on); box-shadow: inset 0 0 0 1px var(--accent); }
+.t-ico { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--chip-bg); color: var(--t1); }
 .type.on .t-ico { background: var(--accent); color: var(--on-accent); }
 .t-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-right: 14px; }
 .t-txt b { font-size: 13.5px; }
@@ -380,8 +380,8 @@ const optionText = f => {
 .tab:hover { color: var(--t1); }
 .tab.on { background: var(--hover); color: var(--t1); box-shadow: inset 0 0 0 1px var(--line-2); }
 
-.drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 190px; padding: 24px 16px; border: 1.5px dashed #3c3c3c; border-radius: 10px; background: #101010; color: var(--t2); text-align: center; transition: border-color .12s, background .12s; }
-.drop:hover:not(:disabled), .drop.over { border-color: #8a8a8a; background: #151515; color: var(--t1); }
+.drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 190px; padding: 24px 16px; border: 1.5px dashed var(--line-dash); border-radius: 10px; background: var(--drop-bg); color: var(--t2); text-align: center; transition: border-color .12s, background .12s; }
+.drop:hover:not(:disabled), .drop.over { border-color: var(--line-focus); background: var(--tr-hover); color: var(--t1); }
 .drop.over { border-style: solid; }
 .drop.busy { cursor: progress; }
 .d1 { color: var(--t1); font-size: 14px; font-weight: 600; }
@@ -390,7 +390,7 @@ const optionText = f => {
 .paste { display: flex; flex-direction: column; gap: 10px; }
 .paste textarea { min-height: 200px; font-size: 12px; white-space: pre; overflow-wrap: normal; overflow-x: auto; }
 
-.err { display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; padding: 9px 12px; border-radius: 7px; background: rgba(255, 107, 107, .08); color: var(--danger); line-height: 1.5; }
+.err { display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; padding: 9px 12px; border-radius: 7px; background: var(--danger-bg); color: var(--danger); line-height: 1.5; }
 .err :deep(svg) { margin-top: 2px; }
 
 .loaded { display: flex; flex-direction: column; gap: 10px; }
@@ -411,7 +411,7 @@ const optionText = f => {
 .help-scroll { max-height: 380px; }
 .tbl { width: 100%; font-size: 12.5px; }
 .tbl th, .tbl td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.tbl th { position: sticky; top: 0; z-index: 1; background: #151515; color: var(--t2); font-weight: 500; white-space: nowrap; }
+.tbl th { position: sticky; top: 0; z-index: 1; background: var(--th-bg); color: var(--t2); font-weight: 500; white-space: nowrap; }
 .tbl tbody tr:last-child td { border-bottom: 0; }
 .pv th { max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
 .pv td { white-space: nowrap; }

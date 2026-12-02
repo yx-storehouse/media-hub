@@ -868,7 +868,7 @@ onBeforeRouteUpdate(to => {
 /* ---- 骨架 ---- */
 /* 排序胶囊的骨架：字透明的真胶囊，宽高和「最新 / 最热」一样，这一行和真的排序行一样高；不接手指（没有按压 / 悬停变色） */
 .cr-sk-chips > .chip { border-radius: 999px; box-shadow: none; color: transparent; pointer-events: none; }
-.sk { border-radius: 6px; background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { border-radius: 6px; background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .cv.sk { border-radius: 8px; }
 .sk-tt { width: 70%; height: 12px; margin-top: 8px; }
 @keyframes sk { 50% { opacity: .5; } }

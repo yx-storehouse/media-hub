@@ -1,31 +1,147 @@
 /*
  * 管理后台：设计变量 + 基础样式 + 共用工具类。
  * 只在 admin.html 里加载，和移动端应用的 src/styles 互不影响。
- * 风格与应用一致（黑白灰），但更紧凑；颜色只有 danger / warn / ok 三个点缀，用在徽标、校验和结果计数上。
+ * 风格与应用一致（黑白灰），支持深色默认与浅色（[data-theme="light"]），颜色只有 danger / warn / ok 三个点缀。
  */
 :root {
   --bg: #0b0b0b;
+  --side: #0e0e0e;
   --panel: #121212;
   --panel-2: #181818;
   --hover: #1f1f1f;
+  --nav-hover: #171717;
+  --th-bg: #151515;
+  --tr-hover: #171717;
+  --tr-on: #1c1c1c;
+  --ft-bg: #141414;
+  --bar-bg: #1a1a1a;
+  --drop-bg: #101010;
+  --chip-bg: #222222;
+  --chip-2: #262626;
+  --chip-3: #2a2a2a;
+  --chip-3-hover: #3a3a3a;
   --line: #262626;
   --line-2: #333;
+  --line-hover: #454545;
+  --line-dash: #3c3c3c;
+  --line-dash-hover: #555;
+  --line-focus: #8a8a8a;
   --t1: #f2f2f2;
   --t2: #a3a3a3;
   --t3: #6f6f6f;
   --accent: #ffffff;
+  --accent-hover: #dcdcdc;
+  --accent-active: #c8c8c8;
   --on-accent: #0b0b0b;
+  --on-accent-sub: #555555;
   --danger: #ff6b6b;
+  --danger-bg: rgba(255, 107, 107, .08);
+  --danger-bg-hover: rgba(255, 107, 107, .16);
+  --danger-bdr: rgba(255, 107, 107, .35);
+  --danger-bdr-hi: rgba(255, 107, 107, .6);
   --warn: #e3b341;
+  --warn-bg: rgba(227, 179, 65, .12);
+  --warn-bg-soft: rgba(227, 179, 65, .07);
+  --warn-bdr: rgba(227, 179, 65, .35);
   --ok: #8bd5a0;
+  --ok-bg: rgba(139, 213, 160, .12);
   --radius: 8px;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --field: #141414;
   --sidebar-w: 220px;
   --shadow: 0 12px 40px rgba(0, 0, 0, .55);
+  --bar-shadow: 0 -8px 30px rgba(0, 0, 0, .5);
+  --sb: #3a3a3a;
+  --sb-hover: #4a4a4a;
+  --sk-a: #1c1c1c;
+  --sk-b: #262626;
+  --ring-focus: rgba(255, 255, 255, .08);
+  --selection: rgba(255, 255, 255, .22);
+  --link-u: rgba(255, 255, 255, .25);
+  --spin-track: rgba(255, 255, 255, .18);
+  --dt-mask: rgba(11, 11, 11, .45);
+  --sw-track: #2e2e2e;
+  --sw-knob: #9a9a9a;
+  --ph-ic: #4a4a4a;
+  --hot-off: #3d3d3d;
+  --login-glow: #1a1a1a;
+  --drop-box-bg: rgba(18, 18, 18, .92);
+  --drop-box-bdr: rgba(255, 255, 255, .6);
+  --bdr-faint: rgba(255, 255, 255, .05);
+  --preview-bg: #0f0f0f;
+  --code-bg: #1d1d1d;
+  --toast-bg: #1c1c1c;
   /* 原生控件（日期选择、滚动条）也用深色 */
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f7f8;
+  --side: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f4f4f6;
+  --hover: #eeeeee;
+  --nav-hover: #f3f3f5;
+  --th-bg: #fafafa;
+  --tr-hover: #f7f7f9;
+  --tr-on: #efefef;
+  --ft-bg: #fafafa;
+  --bar-bg: #ffffff;
+  --drop-bg: #fafafa;
+  --chip-bg: #eeeeee;
+  --chip-2: #e9e9ec;
+  --chip-3: #e4e4e7;
+  --chip-3-hover: #d4d4d8;
+  --line: #e6e6e9;
+  --line-2: #d4d4d8;
+  --line-hover: #a1a1aa;
+  --line-dash: #c4c4cc;
+  --line-dash-hover: #71717a;
+  --line-focus: #52525b;
+  --t1: #111111;
+  --t2: #52525b;
+  --t3: #71717a;
+  --accent: #111111;
+  --accent-hover: #27272a;
+  --accent-active: #3f3f46;
+  --on-accent: #ffffff;
+  --on-accent-sub: rgba(255, 255, 255, .74);
+  --danger: #cf222e;
+  --danger-bg: rgba(207, 34, 46, .08);
+  --danger-bg-hover: rgba(207, 34, 46, .14);
+  --danger-bdr: rgba(207, 34, 46, .32);
+  --danger-bdr-hi: rgba(207, 34, 46, .58);
+  --warn: #9a6700;
+  --warn-bg: rgba(154, 103, 0, .11);
+  --warn-bg-soft: rgba(154, 103, 0, .07);
+  --warn-bdr: rgba(154, 103, 0, .32);
+  --ok: #1a7f37;
+  --ok-bg: rgba(26, 127, 55, .1);
+  --field: #ffffff;
+  --shadow: 0 12px 36px rgba(0, 0, 0, .14);
+  --bar-shadow: 0 -8px 28px rgba(0, 0, 0, .09);
+  --sb: #d4d4d8;
+  --sb-hover: #a1a1aa;
+  --sk-a: #ebebee;
+  --sk-b: #f5f5f7;
+  --ring-focus: rgba(17, 17, 17, .08);
+  --selection: rgba(17, 17, 17, .14);
+  --link-u: rgba(17, 17, 17, .28);
+  --spin-track: rgba(17, 17, 17, .16);
+  --dt-mask: rgba(255, 255, 255, .65);
+  --sw-track: #d4d4d8;
+  --sw-knob: #ffffff;
+  --ph-ic: #b4b4bc;
+  --hot-off: #c8c8d0;
+  --login-glow: #e9e9ec;
+  --drop-box-bg: rgba(255, 255, 255, .94);
+  --drop-box-bdr: rgba(17, 17, 17, .45);
+  --bdr-faint: rgba(0, 0, 0, .06);
+  --preview-bg: #ffffff;
+  --code-bg: #efefef;
+  --toast-bg: #ffffff;
+  color-scheme: light;
 }
 
 /* ---------------- reset ---------------- */
@@ -48,7 +164,7 @@ img, svg, video { display: block; }
 svg { flex: none; }
 table { border-collapse: collapse; }
 ::placeholder { color: var(--t3); opacity: 1; }
-::selection { background: rgba(255, 255, 255, .22); }
+::selection { background: var(--selection); }
 
 /* 键盘焦点环（鼠标点击不出现） */
 :focus { outline: 0; }
@@ -56,11 +172,11 @@ table { border-collapse: collapse; }
 /* 文字类输入框用自己的边框 + 光晕表示焦点；复选框 / 单选框没有替代样式，保留焦点环 */
 input:not([type="checkbox"]):not([type="radio"]):focus-visible, textarea:focus-visible, select:focus-visible { outline: 0; }
 
-/* 深色细滚动条 */
-* { scrollbar-width: thin; scrollbar-color: #3a3a3a transparent; }
+/* 细滚动条 */
+* { scrollbar-width: thin; scrollbar-color: var(--sb) transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 6px; background: #3a3a3a padding-box; }
-::-webkit-scrollbar-thumb:hover { background-color: #4a4a4a; }
+::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 6px; background: var(--sb) padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--sb-hover); }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
 
 input[type="checkbox"], input[type="radio"] { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: pointer; vertical-align: middle; }
@@ -79,10 +195,10 @@ input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outlin
   line-height: 30px;
   transition: border-color .12s, box-shadow .12s;
 }
-.a-input:hover:not(:disabled) { border-color: #454545; }
-.a-input:focus, .a-input:focus-within, .a-input.is-focus { border-color: #8a8a8a; box-shadow: 0 0 0 3px rgba(255, 255, 255, .08); }
+.a-input:hover:not(:disabled) { border-color: var(--line-hover); }
+.a-input:focus, .a-input:focus-within, .a-input.is-focus { border-color: var(--line-focus); box-shadow: 0 0 0 3px var(--ring-focus); }
 .a-input:disabled, .a-input.is-disabled { opacity: .55; cursor: not-allowed; }
-.a-input[aria-invalid="true"], .a-input.is-invalid { border-color: rgba(255, 107, 107, .7); }
+.a-input[aria-invalid="true"], .a-input.is-invalid { border-color: var(--danger-bdr-hi); }
 .a-input.sm { height: 28px; line-height: 26px; font-size: 12.5px; }
 textarea.a-input { height: auto; padding: 7px 10px; line-height: 1.55; resize: vertical; }
 
@@ -137,7 +253,7 @@ textarea.a-input { height: auto; padding: 7px 10px; line-height: 1.55; resize: v
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* 文字链接按钮（表格里的「编辑」「删除」等） */
-.link { color: var(--t1); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 3px; cursor: pointer; }
+.link { color: var(--t1); text-decoration: underline; text-decoration-color: var(--link-u); text-underline-offset: 3px; cursor: pointer; }
 .link:hover { text-decoration-color: currentColor; }
 .title-link { color: var(--t1); font-weight: 500; text-align: left; cursor: pointer; }
 .title-link:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -150,7 +266,7 @@ textarea.a-input { height: auto; padding: 7px 10px; line-height: 1.55; resize: v
   height: 20px;
   padding: 0 7px;
   border-radius: 10px;
-  background: #222;
+  background: var(--chip-bg);
   color: var(--t2);
   font-size: 11.5px;
   line-height: 20px;
@@ -159,9 +275,9 @@ textarea.a-input { height: auto; padding: 7px 10px; line-height: 1.55; resize: v
 }
 .chip.solid { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .chip.outline { background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); }
-.chip.ok { background: rgba(139, 213, 160, .12); color: var(--ok); }
-.chip.warn { background: rgba(227, 179, 65, .12); color: var(--warn); }
-.chip.danger { background: rgba(255, 107, 107, .12); color: var(--danger); }
+.chip.ok { background: var(--ok-bg); color: var(--ok); }
+.chip.warn { background: var(--warn-bg); color: var(--warn); }
+.chip.danger { background: var(--danger-bg); color: var(--danger); }
 
 .kbd { display: inline-block; min-width: 18px; height: 18px; padding: 0 4px; border: 1px solid var(--line-2); border-radius: 4px; color: var(--t2); font: 11px/16px var(--mono); text-align: center; }
 
@@ -170,7 +286,7 @@ textarea.a-input { height: auto; padding: 7px 10px; line-height: 1.55; resize: v
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 255, 255, .18);
+  border: 2px solid var(--spin-track);
   border-top-color: currentColor;
   border-radius: 50%;
   animation: a-spin .7s linear infinite;
@@ -180,7 +296,7 @@ textarea.a-input { height: auto; padding: 7px 10px; line-height: 1.55; resize: v
 @keyframes a-spin { to { transform: rotate(360deg); } }
 
 /* 进度条 */
-.progress { position: relative; height: 4px; overflow: hidden; border-radius: 2px; background: #262626; }
+.progress { position: relative; height: 4px; overflow: hidden; border-radius: 2px; background: var(--chip-2); }
 .progress > i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--accent); transition: width .2s; }
 
 /* 加载失败 / 空提示的通用块 */

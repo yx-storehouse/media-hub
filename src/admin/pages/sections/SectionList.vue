@@ -96,12 +96,12 @@ const drag = useDragSort({ onMove: (from, to) => emit('move', from, to) })
 <style scoped>
 .sl { display: flex; flex-direction: column; min-height: 0; }
 .sl-hd { display: flex; flex: none; align-items: center; gap: 8px; height: 46px; padding: 0 10px 0 14px; border-bottom: 1px solid var(--line); font-weight: 600; }
-.sl-order { display: flex; flex: none; align-items: center; gap: 6px; padding: 7px 8px 7px 14px; border-bottom: 1px solid rgba(227, 179, 65, .3); background: rgba(227, 179, 65, .07); color: var(--warn); font-size: 12.5px; }
+.sl-order { display: flex; flex: none; align-items: center; gap: 6px; padding: 7px 8px 7px 14px; border-bottom: 1px solid var(--warn-bdr); background: var(--warn-bg-soft); color: var(--warn); font-size: 12.5px; }
 .sl-body { flex: 1; min-height: 0; overflow-y: auto; }
 .sl-list { padding: 6px; }
 .sl-it { position: relative; display: flex; align-items: center; gap: 4px; margin-bottom: 2px; padding: 4px 6px 4px 2px; border-radius: 7px; }
 .sl-it:hover { background: var(--hover); }
-.sl-it.on { background: #202020; box-shadow: inset 2px 0 0 var(--accent); }
+.sl-it.on { background: var(--hover); box-shadow: inset 2px 0 0 var(--accent); }
 .sl-it.dragging { opacity: .45; }
 .sl-it.drop-before::before, .sl-it.drop-after::after { content: ''; position: absolute; right: 6px; left: 6px; height: 2px; border-radius: 1px; background: var(--accent); }
 .sl-it.drop-before::before { top: -2px; }

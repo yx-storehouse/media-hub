@@ -177,14 +177,14 @@ const stats = computed(() => {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, .34) 0%, rgba(10, 10, 10, .08) 38%, rgba(10, 10, 10, .62) 82%, var(--bg) 100%);
+  background: var(--banner-scrim);
 }
 .tiles { position: absolute; inset: 0; display: flex; gap: 1px; filter: var(--media); }
 .tiles > .cover { flex: 1; min-width: 0; }
 
 /* ---- 头像 + 关注 ---- */
 .cr-row { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: -44px; padding: 0 16px; }
-.cr-av { flex: none; width: 84px; height: 84px; border-radius: 50%; background-color: #1a1a1a; box-shadow: 0 0 0 4px var(--bg); filter: var(--media); }
+.cr-av { flex: none; width: 84px; height: 84px; border-radius: 50%; background-color: var(--field); box-shadow: 0 0 0 4px var(--bg); filter: var(--media); }
 /* 关注按钮（FollowBtn）：两种文字叠在一格里，宽度不跳 */
 .cr-follow {
   flex: none;
@@ -198,7 +198,7 @@ const stats = computed(() => {
   font-size: 14px;
   font-weight: 700;
 }
-.cr-follow.on { background: var(--chip); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); color: var(--t2); }
+.cr-follow.on { background: var(--chip); box-shadow: inset 0 0 0 1px var(--bdr-md); color: var(--t2); }
 
 /* ---- 名字 / 数据 / 简介 ---- */
 /* 名字很长换行时，认证标跟在最后一个字后面（而不是被挤到最右边） */
@@ -209,7 +209,7 @@ const stats = computed(() => {
 .cr-stats { margin: 5px 16px 0; overflow: hidden; color: var(--t2); font-size: 13px; line-height: 21px; }
 .cr-stats .in { display: flex; flex-wrap: wrap; margin-left: -15px; }
 .cr-stats .s { white-space: nowrap; }
-.cr-stats .s::before { content: '·'; display: inline-block; width: 15px; color: #575757; text-align: center; }
+.cr-stats .s::before { content: '·'; display: inline-block; width: 15px; color: var(--t-dot); text-align: center; }
 .cr-stats b { color: var(--t1); font-weight: 600; font-variant-numeric: tabular-nums; }
 .cr-stats .roll { vertical-align: bottom; }
 
@@ -220,7 +220,7 @@ const stats = computed(() => {
 }
 
 /* ---- 骨架 ---- */
-.sk { background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .cr-banner.sk::after { display: none; }
 .cr-av.sk { box-shadow: 0 0 0 4px var(--bg); }
 .cr-follow.sk { width: 84px; }
@@ -288,7 +288,7 @@ const stats = computed(() => {
   .cr-dback svg { width: 20px; height: 20px; stroke-width: 2.8; }
 
   .cr-row { display: contents; }
-  .cr-av { grid-area: av; align-self: center; width: 112px; height: 112px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+  .cr-av { grid-area: av; align-self: center; width: 112px; height: 112px; box-shadow: 0 0 0 1px var(--bdr); }
   .cr-follow { grid-area: follow; align-self: center; min-width: 108px; height: 40px; margin: 0; padding: 0 22px; border-radius: 20px; font-size: 15px; }
 
   .cr-name { grid-area: name; margin: 0; font-size: 24px; line-height: 32px; }
@@ -312,7 +312,7 @@ const stats = computed(() => {
 }
 @media (min-width: 1024px) and (hover: hover) {
   .cr-dback:hover { background: rgba(0, 0, 0, .62); }
-  .cr-follow:not(.sk):hover { background: #dcdcdc; }
-  .cr-follow.on:hover { background: #1f1f1f; color: var(--t3); }
+  .cr-follow:not(.sk):hover { background: var(--accent-hover); }
+  .cr-follow.on:hover { background: var(--chip-hover); color: var(--t3); }
 }
 </style>

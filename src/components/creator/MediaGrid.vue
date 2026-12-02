@@ -77,7 +77,7 @@ const videoLabel = m => `播放视频：${m.title || '未命名'}${m.dur ? `，�
   display: block;
   min-width: 0;
   overflow: hidden;
-  background: #161616;
+  background: var(--cover-bg);
   -webkit-tap-highlight-color: transparent;
 }
 .mg-t::before { content: ''; display: block; padding-top: 100%; }

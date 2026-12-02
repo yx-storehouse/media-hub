@@ -76,8 +76,9 @@ const leaving = el => {
   margin: 0 auto;
   padding: 9px 16px;
   border-radius: 10px;
-  background: rgba(38, 38, 38, .94);
-  color: #fff;
+  background: var(--toast-bg);
+  box-shadow: var(--toast-shadow);
+  color: var(--toast-fg);
   font-size: 13px;
   line-height: 18px;
   text-align: center;

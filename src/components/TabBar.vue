@@ -6,6 +6,7 @@ import { MAIN_TABS, isHomePath } from '@/config/nav'
 import { emitTabRetap } from '@/composables/useTabRetap'
 import { haptic, reducedMotion } from '@/utils/motion'
 import { createTabMotion, resetTokens } from '@/components/tabbar/tabMotion'
+import { resolvedTheme } from '@/composables/useTheme'
 import Icon from './Icon.vue'
 
 const route = useRoute()
@@ -256,6 +257,10 @@ function onMotionPref() {
   resetTokens()
   motion?.snapAll(selIndex.value)
 }
+watch(resolvedTheme, () => {
+  resetTokens()
+  motion?.snapAll(selIndex.value)
+})
 let warmId = 0
 onMounted(() => {
   motion = createTabMotion(navEl.value, selIndex.value)
@@ -350,7 +355,7 @@ onBeforeUnmount(() => {
   top: 3px;
   bottom: 3px;
   border-radius: 12px;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, .9);
+  box-shadow: 0 0 0 2px var(--focus-ring);
   pointer-events: none;
 }
 /* 图标：外层管按压缩放和再点一次的轻跳，里面叠两个 svg：描边（灰）/ 实心（白） */
@@ -359,8 +364,8 @@ onBeforeUnmount(() => {
 .tb-f { color: var(--t1); opacity: 0; transform: scale(.45); }
 .tb-i.on .tb-f { opacity: 1; transform: none; }
 .tb-i.on .tb-o { opacity: 0; }
-/* 文字只有一层：白字 .53 透明度叠在 #0a0a0a 上正好是 --t2（#8c8c8c），选中时到 1；字重直接换，不做过渡 */
-.tb-l { margin-top: 3px; color: var(--t1); opacity: .53; white-space: nowrap; }
+/* 文字只有一层：主文字色按 --tb-off 透明度叠在 --bg 上正好是 --t2，选中时到 1；字重直接换，不做过渡 */
+.tb-l { margin-top: 3px; color: var(--t1); opacity: var(--tb-off, .53); white-space: nowrap; }
 .tb-i.on .tb-l { opacity: 1; font-weight: 600; }
 
 /*
@@ -378,13 +383,13 @@ onBeforeUnmount(() => {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 4px rgba(255, 255, 255, .55), 0 0 10px rgba(255, 255, 255, .2);
+  background: var(--accent);
+  box-shadow: var(--dot-glow);
 }
 /* 桥：从左端点的圆心伸到右端点的圆心；不带光晕（被 scaleX 压到 0 宽时竖直方向的阴影会剩一道细线） */
 .tb-dot > .d-c {
   left: calc(100% / 12);
-  background: #fff;
+  background: var(--accent);
   transform-origin: 0 50%;
   transform: translateX(calc(var(--i, 0) * 100%)) scaleX(.001);
 }

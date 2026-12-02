@@ -129,9 +129,9 @@ defineExpose({ focus: () => el.value?.focus() })
 <style scoped>
 .tags-wrap { min-width: 0; }
 .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; height: auto; min-height: 32px; padding: 4px 6px; line-height: 1.4; cursor: text; }
-.tag { display: inline-flex; align-items: center; gap: 2px; height: 22px; padding: 0 4px 0 8px; border-radius: 11px; background: #262626; color: var(--t1); font-size: 12px; white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; gap: 2px; height: 22px; padding: 0 4px 0 8px; border-radius: 11px; background: var(--chip-2); color: var(--t1); font-size: 12px; white-space: nowrap; }
 .rm { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; color: var(--t2); }
-.rm:hover { background: #3a3a3a; color: var(--t1); }
+.rm:hover { background: var(--chip-3-hover); color: var(--t1); }
 .in { flex: 1; min-width: 90px; height: 22px; padding: 0 4px; border: 0; background: transparent; color: var(--t1); }
 .in:disabled { cursor: not-allowed; }
 .note { margin-top: 4px; color: var(--warn); font-size: 12px; }

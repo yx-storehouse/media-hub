@@ -133,7 +133,7 @@ const list = arr => (arr.length > 20 ? arr.slice(0, 20).join('、') + ` 等 ${ar
 .prog .progress { height: 6px; }
 .progress.done > i { background: var(--ok); }
 .banner { display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px; border-radius: 7px; background: var(--panel-2); color: var(--t2); line-height: 1.6; }
-.banner.danger { background: rgba(255, 107, 107, .08); color: var(--danger); }
+.banner.danger { background: var(--danger-bg); color: var(--danger); }
 .banner :deep(svg), .auto :deep(svg) { flex: none; margin-top: 3px; }
 .auto { display: flex; align-items: flex-start; gap: 6px; color: var(--t2); line-height: 1.6; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; }

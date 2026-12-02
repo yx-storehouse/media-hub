@@ -362,7 +362,7 @@ onBeforeUnmount(() => {
 .hi { position: relative; }
 .hi-row { position: relative; }
 .hi-link { display: flex; gap: 12px; padding: 9px 14px; transition: background-color var(--dur-2) var(--ease-out); }
-.hi-link:active { background: #121212; transition-duration: var(--dur-1); }
+.hi-link:active { background: var(--panel-press); transition-duration: var(--dur-1); }
 
 /*
  * 列表：删掉的一条原地淡出、往左滑一点，下面的平滑补位（只动 transform）。
@@ -378,8 +378,8 @@ onBeforeUnmount(() => {
 .hi-swap-leave-to { opacity: 0; }
 .hi-cv { flex: none; width: 136px; aspect-ratio: 16 / 10; border-radius: 8px; filter: var(--media); }
 /* 进度条：封面底部，白色是看过的部分（刚开始看的不画） */
-.hi-track { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 3px; background: rgba(255, 255, 255, .22); }
-.hi-bar { display: block; height: 100%; background: var(--accent); }
+.hi-track { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 3px; background: rgba(0, 0, 0, .35); }
+.hi-bar { display: block; height: 100%; background: #fff; }
 .hi-cv .dur { bottom: 7px; }
 
 .hi-bd { display: flex; flex: 1; flex-direction: column; min-width: 0; padding-right: 30px; }
@@ -402,7 +402,7 @@ onBeforeUnmount(() => {
 .hi-at { color: var(--t-sub); font-size: 12px; line-height: 17px; font-variant-numeric: tabular-nums; }
 
 /* 删除：图标小，点按区域 44x44 */
-.hi-del { position: absolute; right: 2px; bottom: 2px; display: grid; place-items: center; width: 44px; height: 44px; color: #6e6e6e; transition: color var(--dur-1) var(--ease-out); }
+.hi-del { position: absolute; right: 2px; bottom: 2px; display: grid; place-items: center; width: 44px; height: 44px; color: var(--t-del); transition: color var(--dur-1) var(--ease-out); }
 .hi-del svg { width: 16px; height: 16px; stroke-width: 2.2; transition: transform var(--dur-2) var(--ease-spring); }
 .hi-del:active { color: var(--t1); }
 .hi-del.m-pressed svg { transform: scale(var(--press-scale-sm)); transition: transform var(--dur-1) var(--ease-out); }
@@ -412,12 +412,12 @@ onBeforeUnmount(() => {
 .undo { flex: none; height: 40px; padding: 0 12px; color: var(--t1); font-size: 14px; font-weight: 600; transition: opacity var(--dur-1) var(--ease-out); }
 .undo:active { opacity: .6; }
 
-.em-ic { width: 34px; height: 34px; margin: 0 auto 12px; color: #4a4a4a; stroke-width: 1.6; }
+.em-ic { width: 34px; height: 34px; margin: 0 auto 12px; color: var(--t-em); stroke-width: 1.6; }
 .em-sub { margin-top: 6px; color: var(--t-sub); font-size: 12px; }
 
 /* ---- 骨架 ---- */
 .sk-row { display: flex; gap: 12px; padding: 9px 14px; }
-.sk { border-radius: 6px; background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { border-radius: 6px; background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .hi-cv.sk { border-radius: 8px; }
 .sk-row .l1 { width: 92%; height: 13px; margin-top: 4px; }
 .sk-row .l2 { width: 60%; height: 13px; margin-top: 9px; }
@@ -479,6 +479,6 @@ onBeforeUnmount(() => {
 }
 @media (min-width: 1024px) and (hover: hover) {
   .hd-act { transition: background-color var(--dur-2) var(--ease-out), opacity var(--dur-1) var(--ease-out); }
-  .hd-act:not(:disabled):hover { background: #1f1f1f; }
+  .hd-act:not(:disabled):hover { background: var(--chip-hover); }
 }
 </style>

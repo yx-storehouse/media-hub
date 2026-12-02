@@ -195,11 +195,11 @@ const subtitle = computed(() => {
 .st.cur .st-btn { color: var(--t1); }
 .st.cur .st-n { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 .st.done .st-btn { color: var(--t2); }
-.st.done .st-n { background: #2a2a2a; color: var(--t1); box-shadow: none; }
+.st.done .st-n { background: var(--chip-3); color: var(--t1); box-shadow: none; }
 .st-line { flex: 1; min-width: 16px; height: 1px; margin: 0 8px; background: var(--line-2); }
-.st.done .st-line { background: #555; }
+.st.done .st-line { background: var(--line-dash-hover); }
 
-.banner { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 9px 12px; border-radius: 7px; background: rgba(255, 107, 107, .08); color: var(--danger); }
+.banner { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 9px 12px; border-radius: 7px; background: var(--danger-bg); color: var(--danger); }
 @media (max-width: 640px) {
   .st-l { display: none; }
   .st.cur .st-l { display: inline; }

@@ -404,14 +404,15 @@ onBeforeRouteUpdate(to => {
   background: rgba(0, 0, 0, .42);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
+  color: #fff;
 }
 .back svg { width: 18px; height: 18px; stroke-width: 3; }
 .info { position: absolute; left: 16px; right: 15px; bottom: 13px; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
 .info .ti { min-width: 0; }
-.info h1 { overflow: hidden; font-size: 18px; font-weight: 700; line-height: 26px; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+.info h1 { overflow: hidden; color: #fff; font-size: 18px; font-weight: 700; line-height: 26px; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
 .info .st { overflow: hidden; color: #e4e4e4; font-size: 13px; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
 .btns { display: flex; flex: none; align-items: center; gap: 11px; }
-.b-play { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; width: 85px; height: 27px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; }
+.b-play { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; width: 85px; height: 27px; border-radius: 14px; background: #fff; color: #0a0a0a; font-size: 12px; font-weight: 700; }
 .b-play svg { width: 11px; height: 11px; }
 .b-fav {
   position: relative;
@@ -431,7 +432,7 @@ onBeforeRouteUpdate(to => {
   transition: border-color var(--dur-2) var(--ease-out);
 }
 /* 填充用 fill-opacity 过渡（fill 从 none 到颜色没法渐变） */
-.b-fav svg { width: 13px; height: 13px; fill: var(--accent); fill-opacity: 0; transition: fill-opacity var(--dur-1) var(--ease-out); }
+.b-fav svg { width: 13px; height: 13px; fill: #fff; fill-opacity: 0; transition: fill-opacity var(--dur-1) var(--ease-out); }
 .b-fav.on { border-color: rgba(255, 255, 255, .75); }
 .b-fav.on svg { fill-opacity: 1; }
 
@@ -444,7 +445,7 @@ onBeforeRouteUpdate(to => {
 .tp-chips[data-slider] > .chip.on { background: transparent; }
 .tp-chips .chip .lb { position: relative; z-index: 2; transition: opacity var(--dur-1) var(--ease-out); }
 /* 字用 difference 混合：白底滑到哪里哪里的字反成黑的，滑动途中每个字都看得清（#b9 叠在灰底上 = 原来的 #a3） */
-.tp-chips[data-slider] > .chip .lb { color: #b9b9b9; mix-blend-mode: difference; }
+.tp-chips[data-slider] > .chip .lb { color: var(--chip-lb); mix-blend-mode: difference; }
 /* 一变成选中就是满的白 / 黑：按下时调暗的那一下不带进滑动里 */
 .tp-chips[data-slider] > .chip.on .lb { color: #fff; opacity: 1; transition: none; }
 /* 胶囊不缩放（m-off）：缩放会让文字跑到白底下面去，按下时只把字调暗 */

@@ -49,9 +49,9 @@
 .vc.big .tt { min-height: 0; }
 
 /* ---- soft full-width button (换一批 / 看更多) ---- */
-.btn-soft { display: flex; flex: 1; align-items: center; justify-content: center; gap: 5px; height: 29px; border-radius: 8px; background: #1e1e1e; color: var(--t2); font-size: 13px; }
+.btn-soft { display: flex; flex: 1; align-items: center; justify-content: center; gap: 5px; height: 29px; border-radius: 8px; background: var(--soft); color: var(--t2); font-size: 13px; }
 .btn-soft svg { width: 14px; height: 14px; }
-.btn-soft:active { background: #262626; }
+.btn-soft:active { background: var(--soft-hover); }
 /* 只有 29px 高：能点的范围上下各撑 6px（41px），外观不变；上下都有 12px 以上的留白，不会压到别的东西 */
 .btn-soft { position: relative; }
 .btn-soft::after { content: ''; position: absolute; top: -6px; right: 0; bottom: -6px; left: 0; }
@@ -66,8 +66,8 @@
   padding: 0 15px;
   border-radius: 14px;
   background: var(--chip);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .035);
-  color: #a3a3a3;
+  box-shadow: inset 0 0 0 1px var(--bdr-subtle);
+  color: var(--t-chip);
   font-size: 13px;
   font-weight: 500;
 }
@@ -81,7 +81,7 @@
 .chip::after { content: ''; position: absolute; top: -8px; right: -4px; bottom: -8px; left: -4px; }
 
 /* ---- small rounded pill button (换一批 / 查看全部) ---- */
-.pill { position: relative; display: flex; align-items: center; gap: 2px; height: 20px; padding: 0 9px; border-radius: 10px; background: var(--chip); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04); color: var(--t2); font-size: 12px; }
+.pill { position: relative; display: flex; align-items: center; gap: 2px; height: 20px; padding: 0 9px; border-radius: 10px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--bdr-xs); color: var(--t2); font-size: 12px; }
 .pill svg { width: 11px; height: 11px; stroke-width: 2.8; }
 .pill.r { padding: 0 6px 0 11px; }
 /* the pill is only 20px tall: enlarge what a finger can hit without changing the look */
@@ -107,7 +107,7 @@
   overflow: hidden;
   border-radius: 17px;
   background: var(--chip);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  box-shadow: inset 0 0 0 1px var(--bdr);
   color: var(--t2);
   font-size: 13px;
   white-space: nowrap;
@@ -118,7 +118,7 @@
 
 /* ---- back arrow button ---- */
 .sh-back { position: relative; display: grid; place-items: center; width: 24px; height: 36px; margin-right: 1px; }
-.sh-back svg { width: 22px; height: 22px; color: #fff; stroke-width: 2.8; }
+.sh-back svg { width: 22px; height: 22px; color: var(--t1); stroke-width: 2.8; }
 /* the arrow is only 24x36: give the finger a 44x44 target without changing the look (more room on the left, toward the edge) */
 .sh-back::after { content: ''; position: absolute; inset: -4px -8px -4px -12px; }
 
@@ -156,7 +156,7 @@
  * 36px 高，能点的范围上下左右各撑 4px（44px，不超过一半间距）。
  */
 .opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.opt { position: relative; display: grid; place-items: center; height: 36px; border-radius: 8px; background: var(--opt); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); color: var(--t2); font-size: 13px; }
+.opt { position: relative; display: grid; place-items: center; height: 36px; border-radius: 8px; background: var(--opt); box-shadow: inset 0 0 0 1px var(--bdr-sm); color: var(--t2); font-size: 13px; }
 .opt::after { content: ''; position: absolute; top: -4px; right: -4px; bottom: -4px; left: -4px; }
 .opt.on { background: var(--accent); box-shadow: none; color: var(--on-accent); font-weight: 600; }
 .row2 { display: flex; align-items: center; justify-content: space-between; height: 46px; border-bottom: 1px solid var(--line); font-size: 14px; }
@@ -167,7 +167,7 @@
  * 「按住」用 press.js 加的 .m-pressed（手指一按下就有），不用 :active：安卓 / Chrome 的 :active 要等认出是点按才加、
  * 松手后还挂一会儿，按住时没反馈、松手后圆点还拉长着，再慢慢挪完最后一截。切换状态时 .m-pressed 随之去掉，圆点一下滑到位。
  */
-.sw { position: relative; width: 42px; height: 24px; border-radius: 12px; background: #333; transition: background-color var(--dur-2) var(--ease-out); cursor: pointer; }
+.sw { position: relative; width: 42px; height: 24px; border-radius: 12px; background: var(--sw-off); transition: background-color var(--dur-2) var(--ease-out); cursor: pointer; }
 .sw::after {
   content: '';
   position: absolute;
@@ -309,10 +309,10 @@
   .vc:hover .cv > img { transform: scale(1.03); }
 
   .chip, .pill, .opt, .btn-soft, .empty .retry, .ct-search { transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out); }
-  .chip:not(.on):hover { background: #1f1f1f; color: var(--t3); }
-  .opt:not(.on):hover { background: #2c2c2c; color: var(--t3); }
-  .pill:hover, .empty .retry:hover, .ct-search:hover { background: #1f1f1f; color: var(--t3); }
-  .btn-soft:hover { background: #262626; color: var(--t3); }
+  .chip:not(.on):hover { background: var(--chip-hover); color: var(--t3); }
+  .opt:not(.on):hover { background: var(--opt-hover); color: var(--t3); }
+  .pill:hover, .empty .retry:hover, .ct-search:hover { background: var(--chip-hover); color: var(--t3); }
+  .btn-soft:hover { background: var(--soft-hover); color: var(--t3); }
   .ct-tab { transition: color var(--dur-2) var(--ease-out); }
   .ct-tab:not(.on):hover { color: var(--t3); }
 }

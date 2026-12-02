@@ -180,7 +180,7 @@ const beforeClose = () => !picked.value.size || confirmDialog({
 .list.busy { opacity: .5; }
 .it { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
 .it:hover { background: var(--hover); }
-.it.on { background: #1f1f1f; box-shadow: inset 2px 0 0 var(--accent); }
+.it.on { background: var(--hover); box-shadow: inset 2px 0 0 var(--accent); }
 .it.off { opacity: .45; cursor: default; }
 .txt { flex: 1; min-width: 0; }
 .t { color: var(--t1); font-weight: 500; }

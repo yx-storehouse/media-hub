@@ -65,7 +65,7 @@ const iconOf = item => (shownId.value === item.id && item.iconOn ? item.iconOn :
   user-select: none;
 }
 .dside::-webkit-scrollbar { display: none; }
-.dside:hover { scrollbar-width: thin; scrollbar-color: #2e2e2e transparent; }
+.dside:hover { scrollbar-width: thin; scrollbar-color: var(--sb) transparent; }
 
 /* ---- 展开：图标 + 文字一行 ---- */
 .ds-i {
@@ -113,6 +113,6 @@ const iconOf = item => (shownId.value === item.id && item.iconOn ? item.iconOn :
  * 鼠标停在别的项上时不会看起来像有两个当前页
  */
 @media (hover: hover) {
-  .ds-i:not(.on):hover { background: rgba(255, 255, 255, .03); color: var(--t3); }
+  .ds-i:not(.on):hover { background: var(--side-hover); color: var(--t3); }
 }
 </style>

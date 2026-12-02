@@ -1519,12 +1519,12 @@ function setSpeed(speed) {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  color: var(--t2);
+  color: #8c8c8c;
   font-size: 13px;
   text-align: center;
 }
 .sv-tail .retry,
-.sk-c .retry { position: relative; height: 30px; margin-top: 4px; padding: 0 18px; border-radius: 15px; background: var(--chip); color: var(--t1); font-size: 13px; }
+.sk-c .retry { position: relative; height: 30px; margin-top: 4px; padding: 0 18px; border-radius: 15px; background: #1e1e1e; color: #fff; font-size: 13px; }
 /* 能点的范围上下撑到 44px（和出错页的「重试」一样） */
 .sv-tail .retry::after,
 .sk-c .retry::after { content: ''; position: absolute; top: -7px; right: -4px; bottom: -7px; left: -4px; }
@@ -1550,7 +1550,7 @@ function setSpeed(speed) {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  color: var(--t2);
+  color: #8c8c8c;
   font-size: 13px;
   transform: translateY(-50%);
 }
@@ -1627,7 +1627,7 @@ function setSpeed(speed) {
   height: 3px;
   margin-left: -8px;
   border-radius: 2px;
-  background: var(--accent);
+  background: #fff;
 }
 
 /* 全屏：铺满整个屏幕（底部导航不在全屏元素里，自然就没了） */
@@ -1684,9 +1684,9 @@ function setSpeed(speed) {
   /* 换一批的提示：画框上沿往下（和「2X 快进中」同一行）；画框左右留白一样，水平正中就是页面正中 */
   .sv-refresh { top: calc(var(--safe-t) + var(--sv-gap) + var(--sv-in) + 50px); }
 
-  /* 最后一格、第一页的骨架、空状态：也是同一个画框 */
+  /* 最后一格、第一页的骨架、空状态：与视频卡片一致保持暗色影院画框，外圈留白跟随主题底色 */
   .sv-tail { background: var(--bg); }
-  .sv-tail-in { justify-content: center; width: 100%; height: 100%; border-radius: var(--sv-r); background: var(--panel); font-size: 14px; }
+  .sv-tail-in { justify-content: center; width: 100%; height: 100%; border-radius: var(--sv-r); background: #111; color: #8c8c8c; font-size: 14px; }
   .sv-skel { inset: var(--sv-gap); overflow: hidden; border-radius: var(--sv-r); background: linear-gradient(180deg, #161616, #101010); }
   /* 底边一条和真的一样的控制栏位置：数据回来时画面区不变大小 */
   .sv-skel::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--sv-bar); background: #000; }
@@ -1711,11 +1711,12 @@ function setSpeed(speed) {
     gap: 10px;
     padding: 0;
     border-radius: var(--sv-r);
-    background: var(--panel);
+    background: #111;
+    color: #8c8c8c;
     font-size: 14px;
   }
   /* 出错页是 LoadState（子组件）：按钮要用 :deep 才选得到 */
-  .sv-empty :deep(.retry) { height: 30px; margin: 4px 0 0; padding: 0 18px; border-radius: 15px; font-size: 13px; }
+  .sv-empty :deep(.retry) { height: 30px; margin: 4px 0 0; padding: 0 18px; border-radius: 15px; background: #1e1e1e; color: #fff; font-size: 13px; }
   /* 还没有内容时左上角的「推荐 / 专题 · 换一批」：和每一条画框里的那一份同一个位置（画框左上角往里 --sv-in） */
   .sv-ftop { position: absolute; left: calc(var(--sv-gap) + var(--sv-in)); top: calc(var(--sv-gap) + var(--sv-in) - 6px); z-index: 6; display: flex; align-items: center; }
 
@@ -1730,9 +1731,9 @@ function setSpeed(speed) {
     min-width: 24px;
     height: 22px;
     padding: 0 6px;
-    border: 1px solid #333;
+    border: 1px solid var(--line-strong);
     border-radius: 5px;
-    background: #1a1a1a;
+    background: var(--field);
     color: var(--t3);
     font: 600 12px/20px var(--font);
     text-align: center;
@@ -1764,6 +1765,6 @@ function setSpeed(speed) {
   .sv-empty :deep(.retry) { transition: background-color var(--dur-2) var(--ease-out); }
   .sv-tail .retry:hover,
   .sk-c .retry:hover,
-  .sv-empty :deep(.retry:hover) { background: #262626; color: var(--t1); }
+  .sv-empty :deep(.retry:hover) { background: #2a2a2a; color: #fff; }
 }
 </style>

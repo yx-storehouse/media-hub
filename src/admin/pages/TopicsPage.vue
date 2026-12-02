@@ -422,7 +422,7 @@ const reorderTip = computed(() => (canReorder.value ? '拖动把手或用 ↑ �
 .cnt-link { color: var(--t1); }
 .cnt-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.order-bar { display: flex; flex: none; align-items: center; gap: 8px; margin: 0 24px 10px; padding: 8px 10px 8px 14px; border: 1px solid rgba(227, 179, 65, .35); border-radius: var(--radius); background: rgba(227, 179, 65, .07); color: var(--warn); }
+.order-bar { display: flex; flex: none; align-items: center; gap: 8px; margin: 0 24px 10px; padding: 8px 10px 8px 14px; border: 1px solid var(--warn-bdr); border-radius: var(--radius); background: var(--warn-bg-soft); color: var(--warn); }
 .order-bar > span:not(.grow) { color: var(--t1); }
 
 /* 拖动时的落点提示（行在 DataTable 里，要穿透 scoped） */

@@ -209,7 +209,7 @@ th {
   top: 0;
   z-index: 2;
   height: 38px;
-  background: #151515;
+  background: var(--th-bg);
   color: var(--t2);
   font-size: 12px;
   font-weight: 500;
@@ -220,8 +220,8 @@ td { height: 46px; padding-top: 7px; padding-bottom: 7px; color: var(--t1); }
 /* 列上的 class: 'dim'（如 ID 列）要压过上面的正文色 */
 td.dim { color: var(--t3); }
 tbody tr { transition: background .1s; }
-tbody tr:hover td { background: #171717; }
-tbody tr.on td { background: #1c1c1c; }
+tbody tr:hover td { background: var(--tr-hover); }
+tbody tr.on td { background: var(--tr-on); }
 tbody tr.on td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
 tbody tr:last-child td { border-bottom-color: transparent; }
 
@@ -241,11 +241,11 @@ th.sel { z-index: 3; }
 
 /* 操作列吸在右侧，横向滚动时始终可见 */
 .act { position: sticky; right: 0; z-index: 1; background: var(--panel); white-space: nowrap; box-shadow: inset 1px 0 0 var(--line); }
-th.act { z-index: 3; background: #151515; box-shadow: inset 1px 0 0 var(--line), inset 0 -1px 0 var(--line); }
+th.act { z-index: 3; background: var(--th-bg); box-shadow: inset 1px 0 0 var(--line), inset 0 -1px 0 var(--line); }
 .act-in { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; }
 
 .sk td { height: 46px; }
-.bar { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #1c1c1c, #262626, #1c1c1c); background-size: 200% 100%; animation: sk 1.2s linear infinite; }
+.bar { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--sk-a), var(--sk-b), var(--sk-a)); background-size: 200% 100%; animation: sk 1.2s linear infinite; }
 .al-right .bar { margin-left: auto; }
 .al-center .bar { margin: 0 auto; }
 .bar.box { width: 15px; height: 15px; border-radius: 3px; }
@@ -254,5 +254,5 @@ th.act { z-index: 3; background: #151515; box-shadow: inset 1px 0 0 var(--line),
 
 .dt-empty { color: var(--t2); }
 
-.dt-mask { position: absolute; inset: 39px 0 0; z-index: 4; display: grid; place-items: center; border-radius: 0 0 var(--radius) var(--radius); background: rgba(11, 11, 11, .45); }
+.dt-mask { position: absolute; inset: 39px 0 0; z-index: 4; display: grid; place-items: center; border-radius: 0 0 var(--radius) var(--radius); background: var(--dt-mask); }
 </style>

@@ -625,7 +625,7 @@ watch(() => route.fullPath, () => {
   padding: 0 14px;
   border-radius: 18px;
   background: var(--field);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .02);
+  box-shadow: inset 0 0 0 1px var(--bdr-faint);
   transition: background-color var(--dur-2) var(--ease-out);
 }
 /* 聚焦：一圈细边从里往外展开、底色微亮，放大镜变亮 */
@@ -634,22 +634,22 @@ watch(() => route.fullPath, () => {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .22);
+  box-shadow: 0 0 0 1px var(--bdr-focus);
   opacity: 0;
   transform: scale(.96);
   transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-3) var(--ease-out);
   pointer-events: none;
 }
-.sh-field:focus-within { background: #1f1f1f; }
+.sh-field:focus-within { background: var(--field-press); }
 .sh-field:focus-within::before { opacity: 1; transform: none; }
 .sh-field svg { width: 14px; height: 14px; color: var(--t2); stroke-width: 2.4; transition: color var(--dur-2) var(--ease-out); }
 .sh-field:focus-within > svg { color: var(--t1); }
 /* 输入的字用主文字色，和灰色的占位文字分得开；16px 让 iOS 聚焦时不自动放大页面 */
-.sh-field input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--t1); font-size: 16px; caret-color: #fff; }
+.sh-field input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--t1); font-size: 16px; caret-color: var(--accent); }
 .sh-field input::placeholder { color: var(--t-ph); }
 /* the custom .clr button replaces the browser's own clear button of type="search" */
 .sh-field input::-webkit-search-cancel-button { display: none; }
-.sh-field .clr { position: relative; display: grid; flex: none; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #3a3a3a; color: var(--bg); }
+.sh-field .clr { position: relative; display: grid; flex: none; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--clr-bg); color: var(--bg); }
 /* 16px is too small to tap: enlarge the hit area only */
 .sh-field .clr::after { content: ''; position: absolute; inset: -10px; }
 .sh-field .clr svg { width: 10px; height: 10px; color: var(--bg); stroke-width: 3; }
@@ -692,26 +692,26 @@ watch(() => route.fullPath, () => {
   padding: 0 13px;
   border-radius: 15px;
   background: var(--chip);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
-  color: #e6e6e6;
+  box-shadow: inset 0 0 0 1px var(--bdr-xs);
+  color: var(--t3);
   font-size: 13px;
 }
 .kw span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kw { transition: background-color var(--dur-1) var(--ease-out); }
-.kw:active { background: #222; }
+.kw:active { background: var(--ctrl); }
 .kw .x { flex: none; width: 11px; height: 11px; margin-right: -3px; color: var(--t2); stroke-width: 2.8; }
 .editing .kw { padding-right: 11px; }
 
 .hot { display: grid; grid-template-columns: 189.5px 1fr; margin-bottom: 22px; padding-left: 22px; }
-.hot button { display: flex; align-items: center; gap: 7px; height: 29px; color: #fff; font-size: 13px; white-space: nowrap; transition: opacity var(--dur-1) var(--ease-out); }
+.hot button { display: flex; align-items: center; gap: 7px; height: 29px; color: var(--t1); font-size: 13px; white-space: nowrap; transition: opacity var(--dur-1) var(--ease-out); }
 .hot button:active { opacity: .55; }
 .hot .fl { width: 11px; height: 13px; opacity: .5; }
 
 .stars { display: flex; margin-bottom: 10px; padding: 0 8px; }
 .stars .st { flex: 1; text-align: center; cursor: pointer; }
 /* transparent (not the Cover placeholder grey) so the round edge anti-aliases against the page */
-.stars .av { width: 55px; height: 55px; margin: 0 auto; border-radius: 50%; background-color: transparent; box-shadow: 0 0 0 1px rgba(255, 255, 255, .18); filter: var(--media); }
-.stars .nm { margin-top: 6px; color: #fff; font-size: 12px; line-height: 17px; }
+.stars .av { width: 55px; height: 55px; margin: 0 auto; border-radius: 50%; background-color: transparent; box-shadow: 0 0 0 1px var(--bdr-strong); filter: var(--media); }
+.stars .nm { margin-top: 6px; color: var(--t1); font-size: 12px; line-height: 17px; }
 /* 「查看全部」展开后：一行 5 位，多的折到下一行；名字太长截成省略号 */
 .stars.all { flex-wrap: wrap; row-gap: 14px; }
 .stars.all .st { flex: 0 0 20%; min-width: 0; }
@@ -799,14 +799,14 @@ watch(() => route.fullPath, () => {
 }
 @media (min-width: 1024px) and (hover: hover) {
   .sr-tab:not(.on):hover { color: var(--t3); }
-  .sh-st .pill:hover { background: #1f1f1f; color: var(--t3); }
-  .kw:hover { background: #1f1f1f; }
+  .sh-st .pill:hover { background: var(--chip-hover); color: var(--t3); }
+  .kw:hover { background: var(--chip-hover); }
   .hot button { transition: background-color var(--dur-2) var(--ease-out), opacity var(--dur-1) var(--ease-out); }
   .hot button:hover { background: var(--chip); }
   .stars .st { transition: background-color var(--dur-2) var(--ease-out); }
   .stars .st:hover { background: var(--chip); }
   .stars .st:hover .nm { color: var(--t1); }
   .sr-alt { transition: background-color var(--dur-2) var(--ease-out); }
-  .sr-alt:hover { background: #1f1f1f; }
+  .sr-alt:hover { background: var(--chip-hover); }
 }
 </style>

@@ -209,7 +209,7 @@ async function signOut() {
   height: 36px;
   padding: 0 16px 0 12px;
   border-radius: 18px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+  box-shadow: inset 0 0 0 1px var(--bdr-strong);
   color: var(--t1);
   font-size: 14px;
   font-weight: 600;
@@ -218,7 +218,7 @@ async function signOut() {
 .da-login svg { width: 18px; height: 18px; }
 
 .av { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 50%; }
-.av.ini { background: #2a2a2a; color: var(--t1); font-size: 14px; font-weight: 600; }
+.av.ini { background: var(--ctrl-hover); color: var(--t1); font-size: 14px; font-weight: 600; }
 .da-av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; transition: background-color var(--dur-2) var(--ease-out); }
 /* 核对令牌时的占位：和头像按钮一样大，换成头像时位置不动 */
 .da-wait { display: grid; place-items: center; width: 40px; height: 40px; }
@@ -231,8 +231,8 @@ async function signOut() {
   width: 248px;
   padding: 8px 0;
   border-radius: 14px;
-  background: #151515;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 16px 48px rgba(0, 0, 0, .6);
+  background: var(--sheet);
+  box-shadow: var(--pop-shadow);
   transform-origin: 100% 0;
 }
 .da-who { display: flex; align-items: center; gap: 12px; padding: 8px 16px 12px; }
@@ -257,7 +257,7 @@ async function signOut() {
 .da-i svg { width: 18px; height: 18px; color: var(--t2); }
 .da-i span { flex: 1; }
 .da-i .ext { width: 14px; height: 14px; }
-.da-i:focus-visible { outline-offset: -2px; background: #232323; }
+.da-i:focus-visible { outline-offset: -2px; background: var(--menu-hover); }
 
 /* 出现：从头像那一角轻轻放大淡入（snappy 弹簧）；收起：淡出 */
 .da-pop-enter-active { transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-spring-snappy) var(--spring-snappy); }
@@ -268,6 +268,6 @@ async function signOut() {
 @media (hover: hover) {
   .da-login:hover { background: var(--chip); }
   .da-av:hover { background: var(--chip); }
-  .da-i:hover { background: #232323; color: var(--t1); }
+  .da-i:hover { background: var(--menu-hover); color: var(--t1); }
 }
 </style>

@@ -197,13 +197,13 @@ class Flight {
     root.setAttribute('aria-hidden', 'true')
     root.dataset.hero = ''
     root.style.cssText = `position:absolute;left:0;top:0;z-index:${Z.hero};overflow:hidden;pointer-events:none;`
-      + 'transform-origin:0 0;background:#161616;will-change:transform;contain:layout style;'
+      + 'transform-origin:0 0;background:var(--cover-bg);will-change:transform;contain:layout style;'
     this.el = root
 
     // 封面：占位图在下、照片在上（和 Cover.vue 一样）
     const cover = document.createElement('div')
     cover.style.cssText = 'position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;'
-      + `background-color:#161616;background-position:center;background-size:cover;background-repeat:no-repeat;filter:var(--media);`
+      + `background-color:var(--cover-bg);background-position:center;background-size:cover;background-repeat:no-repeat;filter:var(--media);`
     if (media.fallback) cover.style.backgroundImage = media.fallback
     this.ready = Promise.resolve()
     if (media.src) {

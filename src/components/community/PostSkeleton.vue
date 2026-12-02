@@ -16,7 +16,7 @@ defineProps({
 
 <style scoped>
 .sk-post { display: flex; gap: 11px; padding: 14px; border-bottom: 1px solid var(--line); }
-.sk { border-radius: 6px; background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { border-radius: 6px; background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .av { flex: none; width: 44px; height: 44px; border-radius: 50%; }
 .bd { flex: 1; min-width: 0; }
 .l1 { width: 40%; height: 14px; margin-top: 4px; }
@@ -40,7 +40,7 @@ defineProps({
     border-bottom: 0;
     border-radius: 16px;
     background: var(--panel);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+    box-shadow: inset 0 0 0 1px var(--bdr-sm);
   }
   .sk-post + .sk-post { margin-top: 12px; }
   .l1 { width: 32%; margin-top: 4px; }

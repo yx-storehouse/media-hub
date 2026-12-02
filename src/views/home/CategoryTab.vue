@@ -134,7 +134,7 @@ load()
  * 点下去的那一帧选中的字就变了（不等颜色过渡）。#b9 叠在 #161616 灰底上正好是原来的 #a3。
  * 一排胶囊本身是独立的层叠上下文（.chips 有 z-index），混合只和这一排里的东西算。
  */
-[data-slider] > .chip .lb { color: #b9b9b9; mix-blend-mode: difference; }
+[data-slider] > .chip .lb { color: var(--chip-lb); mix-blend-mode: difference; }
 /* 点下去的那个一变成选中就是满的白 / 黑：按下时调暗的那一下（:active 松手后还会留一会儿）不带进滑动里 */
 [data-slider] > .chip.on .lb { color: #fff; opacity: 1; transition: none; }
 /* 胶囊不缩放（m-off）：缩放会让文字跑到白底下面去，按下时只把字调暗 */

@@ -20,7 +20,7 @@ src/admin/
   styles/admin.css    设计变量 + 基础样式 + 工具类
   components/   组件库（见下）
   composables/  useListPage / useEditor / useBatch / useExport / useMeta / useSchema /
-                useLeaveGuard / useUploader / useVideoProbe / useReorder
+                useLeaveGuard / useUploader / useVideoProbe / useReorder / useTheme
   utils/        csv.js / xlsx.js（手写的 .xlsx 读取） / format.js / download.js / probe.js / image.js / imagePrep.js / roving.js /
                 chunkRetry.js（页面文件加载失败的恢复，见下面「发版 / 断网」）
   pages/        页面；KeywordsPage.vue 是列表页的参考实现
@@ -81,8 +81,10 @@ src/admin/
 
 ### 设计变量（admin.css）
 
-`--bg --panel --panel-2 --hover --line --line-2`（由深到浅的底色和分隔线）、`--t1 --t2 --t3`（文字主 / 次 / 弱）、
-`--accent --on-accent`（白底黑字的主按钮）、`--danger --warn --ok`（只用在徽标、校验和结果计数上）、`--radius`、`--font`、`--mono`。
+默认深色，支持浅色（`:root[data-theme="light"]`，由 `composables/useTheme.js` 控制，与前台共用 `localStorage` 键 `reel:theme`，侧边栏底部和登录页右上角可一键切换，`admin.html` 内联脚本在首帧前生效以防闪屏）：
+
+`--bg --side --panel --panel-2 --hover --line --line-2`（底色、卡片面和分隔线）、`--t1 --t2 --t3`（文字主 / 次 / 弱）、
+`--accent --on-accent`（高对比主按钮，深色为白底黑字、浅色为黑底白字）、`--danger --warn --ok`（及其 `-bg` / `-bdr` 变体，只用在徽标、校验和结果计数上）、`--radius`、`--font`、`--mono`。
 
 常用工具类：`.list-page`（列表页骨架）、`.table-area`、`.filters`（筛选栏，`.reset` 「清除筛选」链接，`.grow` 占位）、`.page-body`、
 `.card / .card-hd / .card-bd`、`.form-grid`（两列表单，`.full` 占整行）、`.form-section`、`.kv`（只读信息 dl）、

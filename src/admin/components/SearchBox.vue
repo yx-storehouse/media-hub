@@ -90,7 +90,7 @@ defineExpose({ focus: () => el.value?.focus() })
 .sb .a-input { padding: 0 30px 0 30px; }
 .sb .a-input::-webkit-search-cancel-button { display: none; }
 .ico { position: absolute; top: 50%; left: 10px; color: var(--t3); transform: translateY(-50%); pointer-events: none; }
-.x { position: absolute; top: 50%; right: 7px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #2a2a2a; color: var(--t2); transform: translateY(-50%); }
-.x:hover { background: #3a3a3a; color: var(--t1); }
+.x { position: absolute; top: 50%; right: 7px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--chip-3); color: var(--t2); transform: translateY(-50%); }
+.x:hover { background: var(--chip-3-hover); color: var(--t1); }
 .hint { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); pointer-events: none; }
 </style>

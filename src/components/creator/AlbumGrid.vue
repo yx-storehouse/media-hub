@@ -59,7 +59,7 @@ const label = a => (a.count > 1 ? `查看图集：${a.title || '未命名'}，�
   display: block;
   min-width: 0;
   overflow: hidden;
-  background: #161616;
+  background: var(--cover-bg);
   -webkit-tap-highlight-color: transparent;
 }
 /* 3:4 竖格 */

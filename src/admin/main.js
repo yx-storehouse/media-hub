@@ -10,8 +10,11 @@ import { toast, toasts } from './components/toast'
 import { hasUnsavedChanges } from './composables/useLeaveGuard'
 import { MSG } from '@/api/http'
 import { isChunkError, probe, reloadOnce, whenOnline, sleep } from './utils/chunkRetry'
+import { initTheme } from './composables/useTheme'
 
 import './styles/admin.css'
+
+initTheme()
 
 const app = createApp(App)
 installAuth(router)

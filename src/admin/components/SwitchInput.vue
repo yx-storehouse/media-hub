@@ -43,8 +43,8 @@ function toggle() {
 <style scoped>
 .sw { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; color: var(--t2); vertical-align: middle; }
 .sw:disabled { opacity: .45; }
-.track { position: relative; width: 34px; height: 20px; border-radius: 10px; background: #2e2e2e; box-shadow: inset 0 0 0 1px #3a3a3a; transition: background .15s; }
-.knob { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #9a9a9a; transition: transform .15s, background .15s; }
+.track { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--sw-track); box-shadow: inset 0 0 0 1px var(--line-2); transition: background .15s; }
+.knob { position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--sw-knob); transition: transform .15s, background .15s; }
 .on .track { background: var(--accent); box-shadow: none; }
 .on .knob { background: var(--on-accent); transform: translateX(14px); }
 .sw.sm .track { width: 28px; height: 16px; border-radius: 8px; }

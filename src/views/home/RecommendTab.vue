@@ -121,7 +121,7 @@ load()
 .sec-sk .t { width: 84px; height: 16px; }
 .sec-sk .btns { display: flex; gap: 11px; padding: 12px 14px 0; }
 .sec-sk .btns .sk { flex: 1; height: 29px; border-radius: 8px; }
-.sk { border-radius: 6px; background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { border-radius: 6px; background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 @keyframes sk { 50% { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) {
   .sk { animation: none; }

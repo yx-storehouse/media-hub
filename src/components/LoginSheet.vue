@@ -242,7 +242,7 @@ const deskOn = { keydown: e => trapTab(e, sheetEl.value) }
   border-radius: 10px;
   background: var(--field);
 }
-.field:focus-within { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.field:focus-within { box-shadow: inset 0 0 0 1px var(--bdr-strong); }
 .field svg { width: 18px; height: 18px; color: var(--t2); }
 .field input {
   flex: 1;
@@ -255,7 +255,7 @@ const deskOn = { keydown: e => trapTab(e, sheetEl.value) }
 .field input::placeholder { color: var(--t-ph); }
 .field input:disabled { opacity: .6; }
 
-.err { color: #ff8080; font-size: 12.5px; line-height: 18px; transition: opacity var(--dur-2) var(--ease-out); animation: m-rise var(--dur-2) var(--ease-out); --rise: -4px; }
+.err { color: var(--danger-err); font-size: 12.5px; line-height: 18px; transition: opacity var(--dur-2) var(--ease-out); animation: m-rise var(--dur-2) var(--ease-out); --rise: -4px; }
 /* 请求中：上一条错误变淡留着，结果出来再换（不撤掉，弹层高度不变） */
 .form.busy .err { opacity: .5; }
 

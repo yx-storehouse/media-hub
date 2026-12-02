@@ -10,6 +10,7 @@ import ConfirmHost from './components/ConfirmHost.vue'
 import ReloginModal from './components/ReloginModal.vue'
 import { trapTab } from './components/layers'
 import { metaStatus, refreshMeta } from './composables/useMeta'
+import { isLight, toggleTheme } from './composables/useTheme'
 
 /*
  * 后台外壳：左侧导航（220px）+ 右侧内容区（各页面自己负责页头和滚动）。
@@ -88,6 +89,10 @@ const metaFailed = computed(() => !bare.value && !!metaStatus.error.value && !me
       </nav>
 
       <div class="foot">
+        <button type="button" class="nav-item" @click="toggleTheme">
+          <AIcon :name="isLight ? 'moon' : 'sun'" :size="17" />
+          <span>{{ isLight ? '切换深色' : '切换浅色' }}</span>
+        </button>
         <a class="nav-item" href="./index.html" target="_blank" rel="noopener">
           <AIcon name="external" :size="17" />
           <span>打开前台</span>
@@ -148,7 +153,7 @@ const metaFailed = computed(() => !bare.value && !!metaStatus.error.value && !me
   flex-direction: column;
   width: var(--sidebar-w);
   border-right: 1px solid var(--line);
-  background: #0e0e0e;
+  background: var(--side);
 }
 .brand { display: flex; flex: none; align-items: center; gap: 10px; height: 60px; padding: 0 18px; }
 .logo { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 800; }
@@ -161,22 +166,24 @@ const metaFailed = computed(() => !bare.value && !!metaStatus.error.value && !me
   display: flex;
   align-items: center;
   gap: 11px;
+  width: 100%;
   height: 36px;
   padding: 0 12px;
   border-radius: 7px;
   color: var(--t2);
   font-size: 13.5px;
+  text-align: left;
   white-space: nowrap;
   transition: background .12s, color .12s;
 }
-.nav-item:hover { background: #171717; color: var(--t1); }
+.nav-item:hover { background: var(--nav-hover); color: var(--t1); }
 .nav-item.on { background: var(--hover); color: var(--t1); font-weight: 600; }
 .nav-item.on::before { content: ''; position: absolute; top: 9px; bottom: 9px; left: -10px; width: 3px; border-radius: 0 2px 2px 0; background: var(--accent); }
 .nav-item:focus-visible { outline-offset: -2px; }
 
 .foot { flex: none; padding: 8px 10px 12px; border-top: 1px solid var(--line); }
 .me { display: flex; align-items: center; gap: 9px; margin-top: 6px; padding: 6px 4px 0 8px; }
-.avatar { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #2a2a2a; color: var(--t1); font-size: 12.5px; font-weight: 600; }
+.avatar { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--chip-3); color: var(--t1); font-size: 12.5px; font-weight: 600; }
 .me-txt { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: 1.3; }
 .me-name { font-size: 12.5px; font-weight: 500; }
 .me-uid { color: var(--t3); font-size: 11.5px; }
@@ -185,12 +192,12 @@ const metaFailed = computed(() => !bare.value && !!metaStatus.error.value && !me
 
 /* ---- 内容区 ---- */
 .main-col { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-.topbar { display: none; flex: none; align-items: center; gap: 8px; height: 48px; padding: 0 12px; border-bottom: 1px solid var(--line); background: #0e0e0e; }
+.topbar { display: none; flex: none; align-items: center; gap: 8px; height: 48px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--side); }
 .burger { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 7px; color: var(--t1); }
 .burger:hover { background: var(--hover); }
 .tb-title { font-weight: 600; }
 .main { position: relative; flex: 1; min-height: 0; overflow: auto; }
-.meta-bar { display: flex; flex: none; align-items: center; gap: 10px; padding: 8px 16px 8px 24px; border-bottom: 1px solid rgba(255, 107, 107, .3); background: rgba(255, 107, 107, .08); color: var(--t1); font-size: 12.5px; }
+.meta-bar { display: flex; flex: none; align-items: center; gap: 10px; padding: 8px 16px 8px 24px; border-bottom: 1px solid var(--danger-bdr); background: var(--danger-bg); color: var(--t1); font-size: 12.5px; }
 .meta-bar > svg { color: var(--danger); }
 
 .scrim { position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, .55); }

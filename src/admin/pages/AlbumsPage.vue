@@ -449,7 +449,7 @@ const subtitle = computed(() => (loaded.value ? `共 ${fmtNum(total.value)} 个�
 .sub { color: var(--t3); }
 .tag + .tag { margin-left: 6px; }
 .tag + .desc { margin-left: 10px; }
-.desc { color: #5c5c5c; }
+.desc { color: var(--t3); }
 /* 单元格里的长名字用 max-width 截断（列宽减去内边距），不把列撑宽 */
 .who { display: flex; flex-direction: column; max-width: 84px; line-height: 1.4; }
 .sep { width: 1px; height: 18px; margin: 0 2px; background: var(--line-2); }

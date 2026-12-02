@@ -124,13 +124,13 @@ watch(isDesktop, () => nextTick(edge.refresh))
   height: 18px;
   padding: 0 7px 0 6px;
   border-radius: 9px;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: #fff;
+  color: #0a0a0a;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .3px;
 }
-.badge i { width: 5px; height: 5px; border-radius: 50%; background: var(--on-accent); animation: blink 1.1s infinite; }
+.badge i { width: 5px; height: 5px; border-radius: 50%; background: #0a0a0a; animation: blink 1.1s infinite; }
 .vw {
   position: absolute;
   right: 8px;
@@ -140,13 +140,14 @@ watch(isDesktop, () => nextTick(edge.refresh))
   padding: 0 7px;
   border-radius: 9px;
   background: rgba(0, 0, 0, .42);
+  color: #fff;
   font-size: 10.5px;
   line-height: 18px;
   font-variant-numeric: tabular-nums;
 }
 
 .bt { position: absolute; left: 9px; right: 9px; bottom: 8px; z-index: 2; }
-.bt b { display: block; overflow: hidden; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; text-overflow: ellipsis; }
+.bt b { display: block; overflow: hidden; color: #fff; font-size: 13px; font-weight: 600; line-height: 18px; white-space: nowrap; text-overflow: ellipsis; }
 .bt span { display: block; overflow: hidden; color: rgba(255, 255, 255, .72); font-size: 11px; line-height: 15px; white-space: nowrap; text-overflow: ellipsis; }
 
 /* iOS 14 / WebView 87 兜底：3:4（common.css 的 .cv::before 改个比例） */

@@ -213,7 +213,7 @@ load()
 .sec-more svg { width: 13px; height: 13px; stroke-width: 2.8; }
 .sec-more:active { color: var(--t3); }
 .sec-btns { display: flex; gap: 11px; padding: 12px 14px 0; }
-.sec-fail { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 150px; margin: 0 14px; border-radius: 8px; background: #121212; color: var(--t2); font-size: 13px; }
+.sec-fail { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 150px; margin: 0 14px; border-radius: 8px; background: var(--panel); color: var(--t2); font-size: 13px; }
 .sec-fail .retry { height: 30px; padding: 0 18px; border-radius: 15px; background: var(--chip); color: var(--t1); font-size: 13px; }
 
 /*
@@ -260,6 +260,6 @@ load()
 }
 @media (min-width: 1024px) and (hover: hover) {
   .sec-act, .sec-more, .sec-fail .retry { transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out); }
-  .sec-act:hover, .sec-more:hover, .sec-fail .retry:hover { background: #1f1f1f; color: var(--t3); }
+  .sec-act:hover, .sec-more:hover, .sec-fail .retry:hover { background: var(--chip-hover); color: var(--t3); }
 }
 </style>

@@ -41,7 +41,7 @@ function confirm() {
 .cf-btns { display: flex; flex-direction: column; gap: 10px; }
 .cf-btns button { height: 46px; border-radius: 10px; font-size: 15px; }
 .cf-ok { background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.cf-ok.danger { background: var(--chip); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); color: #ff7a7a; font-weight: 600; }
+.cf-ok.danger { background: var(--chip); box-shadow: inset 0 0 0 1px var(--bdr-sm); color: var(--danger); font-weight: 600; }
 .cf-no { background: var(--chip); color: var(--t1); }
 .cf-btns button:active { filter: brightness(.9); }
 
@@ -54,12 +54,12 @@ function confirm() {
   .cf-btns { flex-direction: row-reverse; justify-content: flex-start; gap: 12px; }
   .cf-btns button { min-width: 96px; height: 40px; padding: 0 20px; border-radius: 20px; font-size: 14px; }
   /* 对话框底色（#151515）上 --chip 几乎看不出来：次要按钮用亮一档的灰底 */
-  .cf-no, .cf-ok.danger { background: #222; box-shadow: none; }
+  .cf-no, .cf-ok.danger { background: var(--ctrl); box-shadow: none; }
 }
 @media (min-width: 1024px) and (hover: hover) {
   .cf-btns button { transition: background-color var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out); }
   .cf-ok:hover { opacity: .88; }
-  .cf-ok.danger:hover { opacity: 1; background: #2a2a2a; }
-  .cf-no:hover { background: #2a2a2a; }
+  .cf-ok.danger:hover { opacity: 1; background: var(--ctrl-hover); }
+  .cf-no:hover { background: var(--ctrl-hover); }
 }
 </style>

@@ -12,6 +12,8 @@ import Cover from '@/components/Cover.vue'
 import Icon from '@/components/Icon.vue'
 import ConfirmSheet from '@/components/me/ConfirmSheet.vue'
 import AboutSheet from '@/components/me/AboutSheet.vue'
+import BottomSheet from '@/components/BottomSheet.vue'
+import { themeMode, themeLabel, isLight, setTheme, THEME_OPTIONS } from '@/composables/useTheme'
 import { countUp } from '@/components/home/motion'
 import { inApp, openServerSettings, hasAndroidApk, APK_URL } from '@/utils/shell'
 import { isDesktop } from '@/composables/useDesktop'
@@ -144,6 +146,12 @@ function go(to) {
 }
 
 const aboutOpen = ref(false)
+const themeOpen = ref(false)
+
+function pickTheme(mode) {
+  setTheme(mode)
+  themeOpen.value = false
+}
 
 function open(cell) {
   if (cell.about) aboutOpen.value = true
@@ -349,6 +357,12 @@ onActivated(() => {
             <span>{{ c.label }}</span>
             <Icon name="chevR" class="go" />
           </button>
+          <button type="button" class="m-hold me-cell" aria-haspopup="dialog" @click="themeOpen = true">
+            <Icon :name="isLight ? 'sun' : 'moon'" />
+            <span>外观主题</span>
+            <em class="me-sub">{{ themeLabel }}</em>
+            <Icon name="chevR" class="go" />
+          </button>
         </div>
 
         <!-- App 里：回到 App 的启动页换服务器地址；安卓浏览器里：下载安卓 App（服务器上有安装包时） -->
@@ -411,6 +425,25 @@ onActivated(() => {
     <!-- 关于 Reel：版本、服务器地址（components/me/AboutSheet.vue） -->
     <AboutSheet v-model:open="aboutOpen" />
 
+    <!-- 外观主题：深色 / 浅色 / 跟随系统 -->
+    <BottomSheet v-model:open="themeOpen" title="外观主题">
+      <div class="opts theme-opts" role="radiogroup" aria-label="外观主题">
+        <button
+          v-for="o in THEME_OPTIONS"
+          :key="o.value"
+          type="button"
+          role="radio"
+          class="opt"
+          :class="{ on: themeMode === o.value }"
+          :aria-checked="themeMode === o.value"
+          @click="pickTheme(o.value)"
+        >
+          {{ o.label }}
+        </button>
+      </div>
+      <p class="theme-hint">支持在深色与浅色间随时切换，视频播放器与全屏大图保持暗色画面。</p>
+    </BottomSheet>
+
     <!-- 改密码：独立的小弹层；每个框上面有常驻的标签，出错提示就在出错的框下面 -->
     <Teleport to="#app">
       <Transition name="sheet-mask">
@@ -469,13 +502,13 @@ onActivated(() => {
 
 <style scoped>
 .me-top { display: flex; align-items: center; gap: 14px; padding: 22px 14px 0; }
-.me-av { flex: none; width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, .3); filter: var(--media); }
+.me-av { flex: none; width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 2px var(--av-ring); filter: var(--media); }
 .me-av.guest { display: grid; place-items: center; background: var(--field); box-shadow: none; }
 .me-av.guest svg { width: 28px; height: 28px; color: var(--t2); }
 .me-who { min-width: 0; }
 .me-nm { overflow: hidden; font-size: 18px; font-weight: 700; line-height: 26px; text-overflow: ellipsis; white-space: nowrap; }
 .me-id { display: flex; align-items: center; gap: 8px; color: var(--t2); font-size: 12px; line-height: 18px; }
-.me-id em { height: 16px; padding: 0 6px; border-radius: 8px; background: #1e1e1e; font-size: 10.5px; font-style: normal; line-height: 16px; }
+.me-id em { height: 16px; padding: 0 6px; border-radius: 8px; background: var(--soft); font-size: 10.5px; font-style: normal; line-height: 16px; }
 .me-id em.role { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 /* 按钮 30px 高：hit-44y 把能点的范围上下撑到 44px（外观不变） */
 .me-login { position: relative; flex: none; height: 30px; margin-left: auto; padding: 0 16px; border-radius: 15px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; }
@@ -504,8 +537,8 @@ onActivated(() => {
 .me-cell { display: flex; align-items: center; gap: 12px; width: 100%; height: 50px; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 14px; text-align: left; transition: background-color var(--dur-2) var(--ease-out); }
 .me-cell:last-child { border: 0; }
 .me-cell > svg:first-child { width: 20px; height: 20px; color: var(--t2); }
-.me-cell .go { width: 15px; height: 15px; margin-left: auto; color: #5a5a5a; }
-.me-cell.m-pressed { background: #161616; transition-duration: var(--dur-1); }
+.me-cell .go { width: 15px; height: 15px; margin-left: auto; color: var(--t-go); }
+.me-cell.m-pressed { background: var(--chip); transition-duration: var(--dur-1); }
 .me-cell .go { transition: transform var(--dur-2) var(--ease-out); }
 .me-cell.m-pressed .go { transform: translateX(2px); }
 .me-cell:focus-visible { outline-offset: -2px; }
@@ -518,8 +551,8 @@ onActivated(() => {
 .pwd-form { display: flex; flex-direction: column; gap: 12px; }
 .pf-lb { display: block; margin-bottom: 6px; color: var(--t2); font-size: 12.5px; line-height: 18px; }
 .pf-box { display: flex; align-items: center; height: 44px; border-radius: 10px; background: var(--field); transition: box-shadow var(--dur-2) var(--ease-out); }
-.pf-box:focus-within { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
-.pf.bad .pf-box { box-shadow: inset 0 0 0 1px rgba(255, 128, 128, .55); }
+.pf-box:focus-within { box-shadow: inset 0 0 0 1px var(--bdr-strong); }
+.pf.bad .pf-box { box-shadow: inset 0 0 0 1px var(--danger-ring); }
 .pf-box input { flex: 1; min-width: 0; height: 100%; padding: 0 0 0 14px; border: 0; background: none; color: var(--t1); font-size: 15px; }
 .pf-box input::placeholder { color: var(--t-ph); }
 .pf-box input:disabled { opacity: .6; }
@@ -527,11 +560,13 @@ onActivated(() => {
 .pf-eye[aria-pressed="true"] { color: var(--t1); }
 .pf-eye:focus-visible { outline-offset: -2px; }
 /* 出错提示从上面轻轻落下 */
-.pf-err { margin-top: 6px; color: #ff8080; font-size: 12.5px; line-height: 18px; animation: m-rise var(--dur-2) var(--ease-out); --rise: -4px; }
+.pf-err { margin-top: 6px; color: var(--danger-err); font-size: 12.5px; line-height: 18px; animation: m-rise var(--dur-2) var(--ease-out); --rise: -4px; }
 .pf-err.form { margin-top: 0; }
 .pwd-btn { height: 44px; margin-top: 4px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 700; transition: opacity var(--dur-2) var(--ease-out); }
 .pwd-btn:disabled { opacity: .55; }
 .pwd-hint { color: var(--t2); font-size: 12px; line-height: 18px; text-align: center; }
+.theme-opts { grid-template-columns: repeat(3, 1fr); }
+.theme-hint { margin-top: 12px; color: var(--t2); font-size: 12px; line-height: 18px; }
 
 /*
  * ---- 桌面布局（≥ 1024px）----
@@ -543,13 +578,13 @@ onActivated(() => {
   .me-top { gap: 20px; padding: 28px 28px 24px; border-radius: 16px 16px 0 0; background: var(--panel); }
   .me-av { width: 72px; height: 72px; }
   .me-av.guest svg { width: 32px; height: 32px; }
-  .me-av.ini { display: grid; place-items: center; background: #2a2a2a; box-shadow: none; color: var(--t1); font-size: 28px; font-weight: 600; }
+  .me-av.ini { display: grid; place-items: center; background: var(--ctrl-hover); box-shadow: none; color: var(--t1); font-size: 28px; font-weight: 600; }
   .me-nm { font-size: 20px; font-weight: 600; line-height: 28px; }
   .me-id { margin-top: 2px; font-size: 13px; line-height: 20px; }
   .me-id em { height: 20px; padding: 0 8px; border-radius: 10px; font-size: 12px; line-height: 20px; }
   .me-login { height: 36px; padding: 0 24px; border-radius: 18px; font-size: 14px; }
   /* 卡片底色（--panel）上 --chip 几乎看不出来：次要按钮用亮一档的灰底（同确认对话框的「取消」） */
-  .me-login.soft { background: #222; }
+  .me-login.soft { background: var(--ctrl); }
 
   /* 统计三格接在账号卡片下面（同一张卡片，中间一道细线） */
   .me-stat { column-gap: 8px; margin: 0; padding: 12px; border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; }
@@ -571,17 +606,17 @@ onActivated(() => {
   .pwd-hint { font-size: 13px; line-height: 20px; }
 }
 @media (min-width: 1024px) and (hover: hover) {
-  .me-stat > *:hover { background: #171717; }
+  .me-stat > *:hover { background: var(--panel-hover); }
   .me-stat > * { transition: opacity var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out); }
-  .me-cell:hover { background: #161616; }
+  .me-cell:hover { background: var(--panel-hover); }
   .me-cell:hover .go { color: var(--t2); transform: translateX(2px); }
   .me-out:hover { color: var(--t1); }
   .me-login { transition: opacity var(--dur-2) var(--ease-out); }
   .me-login:hover { opacity: .88; }
   .me-login.soft { transition: background-color var(--dur-2) var(--ease-out); }
-  .me-login.soft:hover { opacity: 1; background: #2a2a2a; }
+  .me-login.soft:hover { opacity: 1; background: var(--ctrl-hover); }
   .me-retry { transition: background-color var(--dur-2) var(--ease-out), opacity var(--dur-1) var(--ease-out); }
-  .me-retry:not(:disabled):hover { background: #1f1f1f; }
+  .me-retry:not(:disabled):hover { background: var(--chip-hover); }
   .pf-eye { transition: color var(--dur-2) var(--ease-out); }
   .pf-eye:hover { color: var(--t1); }
   .pwd-btn:not(:disabled):hover { opacity: .88; }

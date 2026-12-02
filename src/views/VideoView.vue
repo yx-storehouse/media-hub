@@ -1005,7 +1005,7 @@ const focusGuard = useMouseFocusGuard(root)
 }
 .au-follow::after { content: ''; position: absolute; inset: -7px -4px; }
 .au-follow svg { width: 13px; height: 13px; stroke-width: 3; }
-.au-follow.on { padding: 0 13px; background: var(--chip); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); color: var(--t2); font-weight: 500; }
+.au-follow.on { padding: 0 13px; background: var(--chip); box-shadow: inset 0 0 0 1px var(--bdr-md); color: var(--t2); font-weight: 500; }
 .au-follow { transition: transform var(--dur-2) var(--ease-spring); }
 .au-follow:active { transform: scale(var(--press-scale)); transition: transform var(--dur-1) var(--ease-out); }
 /* 关注 / 取消关注：先缩一下再回弹到位，盖住文字和底色的切换 */
@@ -1043,9 +1043,9 @@ const focusGuard = useMouseFocusGuard(root)
   max-width: 100%;
   height: 28px;
   padding: 0 11px;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--line-strong);
   border-radius: 14px;
-  background: linear-gradient(90deg, #191919, #111);
+  background: var(--rank-bg);
   font-size: 13px;
 }
 .rank { color: var(--t1); font-weight: 700; }
@@ -1055,7 +1055,7 @@ const focusGuard = useMouseFocusGuard(root)
 .topic .lb { flex: none; color: var(--t2); }
 .topic .nm { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .topic svg { width: 12px; height: 12px; margin-right: -3px; color: var(--t2); stroke-width: 2.6; }
-.topic:active { background: #1c1c1c; }
+.topic:active { background: var(--line); }
 
 .v-tags { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
 .v-tags .lb { flex: none; color: var(--t2); font-size: 13px; }
@@ -1068,10 +1068,10 @@ const focusGuard = useMouseFocusGuard(root)
  * 给它上下各 10px 的内边距（再用负外边距收回，排版不变），撑出去的部分在裁切范围里；展开（折行）时上下只撑到行距的一半
  */
 .v-tags .list { padding: 10px 0; margin: -10px 0; }
-.tag { position: relative; flex: none; height: 24px; padding: 0 11px; border-radius: 12px; background: var(--chip); color: #b5b5b5; font-size: 12px; }
+.tag { position: relative; flex: none; height: 24px; padding: 0 11px; border-radius: 12px; background: var(--chip); color: var(--t-tag); font-size: 12px; }
 .tag::after { content: ''; position: absolute; inset: -10px -3px; }
 .v-tags.open .tag::after { inset: -3px; }
-.tag:active { background: #222; }
+.tag:active { background: var(--ctrl); }
 .more { position: relative; display: flex; flex: none; align-items: center; gap: 2px; height: 24px; color: var(--t1); font-size: 13px; font-weight: 500; }
 .more::after { content: ''; position: absolute; inset: -10px -6px; }
 .more svg { width: 13px; height: 13px; stroke-width: 2.6; transition: transform var(--dur-3) var(--ease-in-out); }
@@ -1125,7 +1125,7 @@ const focusGuard = useMouseFocusGuard(root)
 }
 
 /* ---------- 骨架 ---------- */
-.sk { border-radius: 6px; background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { border-radius: 6px; background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .au-av.sk { border-radius: 50%; }
 .sk-t { height: 22px; width: 82%; }
 .sk-m { height: 14px; margin-top: 12px; }
@@ -1178,12 +1178,12 @@ const focusGuard = useMouseFocusGuard(root)
     overscroll-behavior: contain;
     /* 细的深色滚动条（和 styles/base.css 里桌面的 .scroll 一样） */
     scrollbar-width: thin;
-    scrollbar-color: #2e2e2e transparent;
+    scrollbar-color: var(--sb) transparent;
   }
   .page.video::-webkit-scrollbar { width: 10px; height: 10px; }
   .page.video::-webkit-scrollbar-track, .page.video::-webkit-scrollbar-corner { background: transparent; }
-  .page.video::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background: #2e2e2e padding-box; }
-  .page.video::-webkit-scrollbar-thumb:hover { background-color: #474747; }
+  .page.video::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background: var(--sb) padding-box; }
+  .page.video::-webkit-scrollbar-thumb:hover { background-color: var(--sb-hover); }
   .page.video.v2 {
     --v-side: clamp(360px, 28%, 400px);
     --v-aside: calc(24px + var(--v-side));
@@ -1243,7 +1243,7 @@ const focusGuard = useMouseFocusGuard(root)
   .acts .ico, .acts svg { width: 20px; height: 20px; }
   .acts button:first-child { padding-right: 14px; border-radius: 18px 0 0 18px; }
   .acts button:nth-child(2) { position: relative; margin-left: -8px; padding: 0 14px 0 13px; border-radius: 0 18px 18px 0; }
-  .acts button:nth-child(2)::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 1px; background: rgba(255, 255, 255, .14); }
+  .acts button:nth-child(2)::before { content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 1px; background: var(--bdr-hi); }
   /* 「不喜欢」只留图标（字给读屏，按钮的名字不变） */
   .acts button:nth-child(2) > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -1288,11 +1288,11 @@ const focusGuard = useMouseFocusGuard(root)
     margin: 0;
     padding: 8px 12px 24px;
   }
-  .v2 .related { overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2e2e2e transparent; }
+  .v2 .related { overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--sb) transparent; }
   .v2 .related::-webkit-scrollbar { width: 10px; height: 10px; }
   .v2 .related::-webkit-scrollbar-track, .v2 .related::-webkit-scrollbar-corner { background: transparent; }
-  .v2 .related::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background: #2e2e2e padding-box; }
-  .v2 .related::-webkit-scrollbar-thumb:hover { background-color: #474747; }
+  .v2 .related::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 5px; background: var(--sb) padding-box; }
+  .v2 .related::-webkit-scrollbar-thumb:hover { background-color: var(--sb-hover); }
   .v2 .sk-side { overflow: hidden; }
   .v2 .r-hd { height: 24px; margin-bottom: 16px; }
   .v2 .sk-side .sk-h { height: 16px; margin: 4px 0 20px; }
@@ -1307,7 +1307,7 @@ const focusGuard = useMouseFocusGuard(root)
     max-width: 400px;
     height: 36px;
     margin: 12px auto 0;
-    border: 1px solid #2a2a2a;
+    border: 1px solid var(--line-strong);
     border-radius: 18px;
     color: var(--t2);
     font-size: 14px;
@@ -1317,7 +1317,7 @@ const focusGuard = useMouseFocusGuard(root)
   /* 「看相似推荐」：这一块的底子亮一下再暗下去（只动透明度） */
   .related { position: relative; }
   .v2 .related { position: absolute; }
-  .related::before { content: ''; position: absolute; inset: -8px -12px 0; border-radius: 16px; background: rgba(255, 255, 255, .06); opacity: 0; pointer-events: none; }
+  .related::before { content: ''; position: absolute; inset: -8px -12px 0; border-radius: 16px; background: var(--bdr-sm); opacity: 0; pointer-events: none; }
   .v2 .related::before { inset: 0 0 12px; }
   .related.ping::before { animation: r-ping 1.2s var(--ease-out); }
   @keyframes r-ping { 18% { opacity: 1; } 100% { opacity: 0; } }
@@ -1347,16 +1347,16 @@ const focusGuard = useMouseFocusGuard(root)
 }
 @media (min-width: 1024px) and (hover: hover) {
   .acts button { transition: color var(--dur-1) var(--ease-out), background-color var(--dur-2) var(--ease-out); }
-  .acts button:hover { background: #262626; }
+  .acts button:hover { background: var(--soft-hover); }
   .au-follow { transition: transform var(--dur-2) var(--ease-spring), background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out); }
-  .au-follow:hover { background: #d9d9d9; }
-  .au-follow.on:hover { background: #222; color: var(--t3); }
+  .au-follow:hover { background: var(--accent-hover); }
+  .au-follow.on:hover { background: var(--ctrl); color: var(--t3); }
   .au-sub { transition: color var(--dur-2) var(--ease-out); }
   .au-link:hover .au-sub { color: var(--t3); }
   .tag, .topic, .r-more, .r-foot, .ph-back { transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out); }
-  .tag:hover { background: #222; color: var(--t3); }
-  .topic:hover, .r-more:hover { background: #1c1c1c; }
-  .r-foot:hover { background: #1c1c1c; color: var(--t1); }
+  .tag:hover { background: var(--ctrl); color: var(--t3); }
+  .topic:hover, .r-more:hover { background: var(--line); }
+  .r-foot:hover { background: var(--line); color: var(--t1); }
   .ph-back:hover { background: rgba(255, 255, 255, .12); }
   .video .empty :deep(.retry:hover) { background: rgba(255, 255, 255, .22); color: #fff; }
   .more { transition: opacity var(--dur-2) var(--ease-out); }

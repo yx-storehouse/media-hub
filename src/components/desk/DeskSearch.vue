@@ -309,10 +309,10 @@ watch(() => route.fullPath, () => {
   padding: 0 8px 0 16px;
   border-radius: 20px 0 0 20px;
   background: var(--field);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  box-shadow: inset 0 0 0 1px var(--bdr);
   transition: box-shadow var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
 }
-.dsr.focus .dsr-field { background: #141414; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.dsr.focus .dsr-field { background: var(--field-focus); box-shadow: inset 0 0 0 1px var(--bdr-focus); }
 .dsr-ic { width: 16px; height: 16px; margin-right: 10px; color: var(--t2); stroke-width: 2.4; }
 .dsr-field input {
   flex: 1;
@@ -348,7 +348,7 @@ watch(() => route.fullPath, () => {
   height: 20px;
   padding: 0 5px;
   border-radius: 5px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+  box-shadow: inset 0 0 0 1px var(--bdr-hi);
   color: var(--t2);
   font: 600 11px/1 var(--font);
 }
@@ -357,8 +357,8 @@ watch(() => route.fullPath, () => {
   place-items: center;
   width: 60px;
   border-radius: 0 20px 20px 0;
-  background: #1f1f1f;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  background: var(--chip-hover);
+  box-shadow: inset 0 0 0 1px var(--bdr);
   color: var(--t3);
   transition: background-color var(--dur-2) var(--ease-out);
 }
@@ -376,10 +376,10 @@ watch(() => route.fullPath, () => {
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: 14px;
-  background: #151515;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 16px 48px rgba(0, 0, 0, .6);
+  background: var(--sheet);
+  box-shadow: var(--pop-shadow);
   scrollbar-width: thin;
-  scrollbar-color: #2e2e2e transparent;
+  scrollbar-color: var(--sb) transparent;
   animation: dsr-in var(--dur-2) var(--ease-out);
 }
 @keyframes dsr-in { from { opacity: 0; transform: translate3d(0, -4px, 0); } }
@@ -395,7 +395,7 @@ watch(() => route.fullPath, () => {
   font-size: 14px;
   cursor: pointer;
 }
-.dsr-o.on { background: #232323; color: var(--t1); }
+.dsr-o.on { background: var(--menu-hover); color: var(--t1); }
 .dsr-o .oi { width: 16px; height: 16px; color: var(--t2); stroke-width: 2.2; }
 .dsr-o .ow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dsr-o .fl { width: 12px; height: 14px; margin-right: 8px; color: var(--t2); }
@@ -417,10 +417,10 @@ watch(() => route.fullPath, () => {
   /* 有鼠标：删除用的 × 平时藏着，鼠标移到那一行（或 ↑ ↓ 选中它）才出来 */
   .dsr-o .ox { opacity: 0; }
   .dsr-o.on .ox { opacity: 1; }
-  .dsr-field:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
-  .dsr.focus .dsr-field:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
-  .dsr-go:hover { background: #262626; color: var(--t1); }
+  .dsr-field:hover { box-shadow: inset 0 0 0 1px var(--bdr-hi); }
+  .dsr.focus .dsr-field:hover { box-shadow: inset 0 0 0 1px var(--bdr-focus); }
+  .dsr-go:hover { background: var(--soft-hover); color: var(--t1); }
   .dsr-clr:hover { background: var(--chip); color: var(--t1); }
-  .dsr-o .ox:hover { background: #303030; color: var(--t1); }
+  .dsr-o .ox:hover { background: var(--menu-x-hover); color: var(--t1); }
 }
 </style>

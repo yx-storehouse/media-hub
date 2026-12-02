@@ -35,8 +35,8 @@ const rows = [
 
 <style scoped>
 .ab-text { margin: -4px 0 14px; color: var(--t2); font-size: 13px; line-height: 20px; }
-.ab-list { margin: 0 0 16px; border-radius: 10px; background: #1c1c1c; }
-.ab-row { display: flex; align-items: center; gap: 16px; min-height: 44px; padding: 0 14px; border-bottom: 1px solid #242424; font-size: 14px; }
+.ab-list { margin: 0 0 16px; border-radius: 10px; background: var(--panel); }
+.ab-row { display: flex; align-items: center; gap: 16px; min-height: 44px; padding: 0 14px; border-bottom: 1px solid var(--line-2); font-size: 14px; }
 .ab-row:last-child { border-bottom: 0; }
 .ab-row dt { flex: none; color: var(--t2); }
 /* 地址可能很长（IPv6、带端口的域名）：右对齐，太长就折行，不顶出弹层 */
@@ -45,7 +45,7 @@ const rows = [
   .ab-row dd { word-break: break-all; }
 }
 /* 弹层底色（#151515）上的次要按钮：和弹层里的选项同一种灰底（--opt）+ 很淡的描边 */
-.ab-ok { width: 100%; height: 46px; border-radius: 10px; background: var(--opt); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); color: var(--t1); font-size: 15px; }
+.ab-ok { width: 100%; height: 46px; border-radius: 10px; background: var(--opt); box-shadow: inset 0 0 0 1px var(--bdr-sm); color: var(--t1); font-size: 15px; }
 .ab-ok:active { filter: brightness(.9); }
 
 /* 桌面布局（≥ 1024px）：窗口正中的对话框，按钮按桌面对话框的习惯靠右（同 ConfirmSheet） */
@@ -53,10 +53,10 @@ const rows = [
   .ab-text { margin: -8px 0 20px; font-size: 14px; line-height: 22px; }
   .ab-list { margin-bottom: 24px; border-radius: 12px; }
   .ab-row { padding: 0 16px; }
-  .ab-ok { display: block; width: auto; min-width: 96px; height: 40px; margin-left: auto; padding: 0 20px; border-radius: 20px; background: #222; box-shadow: none; font-size: 14px; }
+  .ab-ok { display: block; width: auto; min-width: 96px; height: 40px; margin-left: auto; padding: 0 20px; border-radius: 20px; background: var(--ctrl); box-shadow: none; font-size: 14px; }
 }
 @media (min-width: 1024px) and (hover: hover) {
   .ab-ok { transition: background-color var(--dur-2) var(--ease-out); }
-  .ab-ok:hover { background: #2a2a2a; }
+  .ab-ok:hover { background: var(--ctrl-hover); }
 }
 </style>

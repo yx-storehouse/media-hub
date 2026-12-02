@@ -76,7 +76,7 @@ const content = computed(() => String(props.post.content || '').trim())
 </template>
 
 <style scoped>
-.pc { display: flex; gap: 10px; padding: 12px 12px 6px; border: 1px solid var(--line); border-radius: 10px; background: #0f0f0f; }
+.pc { display: flex; gap: 10px; padding: 12px 12px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--preview-bg); }
 .av { flex: none; align-self: flex-start; }
 .bd { flex: 1; min-width: 0; }
 .meta { display: flex; align-items: center; gap: 5px; height: 22px; white-space: nowrap; }
@@ -96,7 +96,7 @@ const content = computed(() => String(props.post.content || '').trim())
 .act span { display: inline-flex; align-items: center; gap: 5px; }
 
 /* 详情正文：保留换行，最多显示 6 行 */
-.dp { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #0f0f0f; }
+.dp { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--preview-bg); }
 .dp-hd { margin-bottom: 4px; color: var(--t3); font-size: 11.5px; }
 .dp-tx { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 6; color: var(--t2); font-size: 13px; line-height: 1.7; white-space: pre-line; word-break: break-all; }
 .dp-tx.ph { color: var(--t3); font-style: italic; }

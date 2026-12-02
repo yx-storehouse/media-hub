@@ -84,7 +84,7 @@ onDeactivated(() => { open.value = false })
   position: absolute;
   inset: 0;
   z-index: var(--z-mask);
-  background: rgba(0, 0, 0, .55);
+  background: var(--mask);
 }
 .sheet {
   position: absolute;
@@ -97,12 +97,12 @@ onDeactivated(() => { open.value = false })
   overscroll-behavior: contain;
   padding: 6px 14px calc(18px + var(--safe-b));
   border-radius: 16px 16px 0 0;
-  background: #151515;
+  background: var(--sheet);
   /* 往下延伸一截同色的底：弹簧回弹时弹层会略微越过原位，底下不会露出一道缝（阴影不受自身 overflow 裁剪） */
-  box-shadow: 0 64px 0 #151515;
+  box-shadow: 0 64px 0 var(--sheet);
   outline: 0;
 }
-.sheet .grab { width: 36px; height: 4px; margin: 4px auto 12px; border-radius: 2px; background: #333; }
+.sheet .grab { width: 36px; height: 4px; margin: 4px auto 12px; border-radius: 2px; background: var(--sw-off); }
 .sheet h4 { margin-bottom: 12px; font-size: 15px; font-weight: 600; }
 
 /*
@@ -138,9 +138,9 @@ onDeactivated(() => { open.value = false })
     margin: auto;
     padding: 20px 24px 24px;
     border-radius: 16px;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 16px 48px rgba(0, 0, 0, .5);
+    box-shadow: var(--sheet-shadow);
     scrollbar-width: thin;
-    scrollbar-color: #2e2e2e transparent;
+    scrollbar-color: var(--sb) transparent;
   }
   .sheet .grab { display: none; }
   .sheet h4 { margin: 0 40px 16px 0; font-size: 17px; line-height: 24px; }

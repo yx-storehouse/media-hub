@@ -138,7 +138,7 @@ async function submit() {
 .strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
 .strip li { position: relative; }
 .cv { position: absolute; top: 3px; left: 3px; height: 16px; padding: 0 5px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-weight: 600; line-height: 16px; }
-.more { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; background: #1a1a1a; color: var(--t2); font-size: 12px; }
+.more { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; background: var(--panel-2); color: var(--t2); font-size: 12px; }
 .note { margin-bottom: 12px; }
 .done { display: flex; flex-direction: column; gap: 6px; padding: 4px 0; }
 .done b { color: var(--t1); }

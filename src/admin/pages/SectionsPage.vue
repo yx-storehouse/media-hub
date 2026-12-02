@@ -376,7 +376,7 @@ const appLink = './index.html#/home/recommend'
 
 .settings { flex: none; }
 .settings .card-hd { gap: 10px; }
-.dirty { height: 18px; padding: 0 6px; border-radius: 9px; background: rgba(227, 179, 65, .12); color: var(--warn); font-size: 11px; font-weight: 400; line-height: 18px; }
+.dirty { height: 18px; padding: 0 6px; border-radius: 9px; background: var(--warn-bg); color: var(--warn); font-size: 11px; font-weight: 400; line-height: 18px; }
 .settings-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .new-hint { padding: 28px 20px; text-align: center; }
 

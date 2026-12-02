@@ -64,7 +64,7 @@ const ICON = { info: 'info', ok: 'check-circle', error: 'warning' }
   padding: 10px 10px 10px 14px;
   border: 1px solid var(--line-2);
   border-radius: 8px;
-  background: #1c1c1c;
+  background: var(--toast-bg);
   box-shadow: var(--shadow);
   color: var(--t1);
   line-height: 1.5;
@@ -72,7 +72,7 @@ const ICON = { info: 'info', ok: 'check-circle', error: 'warning' }
 }
 .toast > svg { margin-top: 2px; color: var(--t2); }
 .toast.ok > svg { color: var(--ok); }
-.toast.error { border-color: rgba(255, 107, 107, .45); }
+.toast.error { border-color: var(--danger-bdr-hi); }
 .toast.error > svg { color: var(--danger); }
 .msg { flex: 1; min-width: 0; white-space: pre-line; word-break: break-word; }
 .x { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; color: var(--t3); }

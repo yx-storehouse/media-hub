@@ -83,12 +83,12 @@ const typeText = { dir: '文件夹', video: '视频', image: '图片', other: '�
 <style scoped>
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
 .cell { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); transition: border-color .12s; }
-.cell:hover, .cell:focus-within { border-color: #3a3a3a; }
+.cell:hover, .cell:focus-within { border-color: var(--line-2); }
 .cell.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-.cover { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #161616; }
+.cover { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--panel-2); }
 .cover :deep(.thumb) { border-radius: 0; }
 .ph { display: grid; width: 100%; height: 100%; place-items: center; color: var(--t3); }
-.cell.dir .ph { color: var(--t2); background: #141414; }
+.cell.dir .ph { color: var(--t2); background: var(--ft-bg); }
 .cell.video .ph { color: var(--t2); }
 .play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; transform: translate(-50%, -50%); }
 .badge { position: absolute; bottom: 6px; left: 6px; height: 18px; padding: 0 6px; border-radius: 4px; background: rgba(0, 0, 0, .65); color: #ddd; font-size: 11px; line-height: 18px; }
@@ -106,5 +106,5 @@ const typeText = { dir: '文件夹', video: '视频', image: '图片', other: '�
 .acts { position: absolute; right: 6px; bottom: 6px; display: flex; gap: 2px; }
 .act { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; color: var(--t2); }
 .act:hover { background: var(--hover); color: var(--t1); }
-.act.danger:hover { background: rgba(255, 107, 107, .12); color: var(--danger); }
+.act.danger:hover { background: var(--danger-bg); color: var(--danger); }
 </style>

@@ -608,7 +608,7 @@ onBeforeRouteUpdate(to => {
   font-size: 14px;
   font-weight: 700;
 }
-.pd-follow.on { background: var(--chip); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); color: var(--t2); }
+.pd-follow.on { background: var(--chip); box-shadow: inset 0 0 0 1px var(--bdr-md); color: var(--t2); }
 
 /*
  * 很窄的屏幕（320–360 宽）：头像小一号、间距收一点，给「@账号 · 时间」那一行多留十几像素，
@@ -626,7 +626,7 @@ onBeforeRouteUpdate(to => {
 .pd-text { margin-top: 10px; color: var(--t3); font-size: 16px; line-height: 1.75; white-space: pre-line; overflow-wrap: break-word; word-break: break-word; }
 .pd-text p + p { margin-top: 12px; }
 .pd-video + .pd-text { margin-top: 14px; }
-.pd-link { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; word-break: break-all; }
+.pd-link { color: var(--accent); text-decoration: underline; text-decoration-color: var(--link-u); text-underline-offset: 3px; word-break: break-all; }
 
 .pd-imgs { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
 .pd-img-b { display: block; width: 100%; border-radius: 12px; cursor: zoom-in; }
@@ -678,11 +678,11 @@ onBeforeRouteUpdate(to => {
   padding: 12px 12px 12px 14px;
   border-radius: 14px;
   background: var(--panel);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+  box-shadow: inset 0 0 0 1px var(--bdr-sm);
   transition: background-color var(--dur-2) var(--ease-out);
 }
 /* 按下去立刻缩一点（全局 m-press）、底色变亮 */
-.pd-next.m-pressed { background: #171717; transition-duration: var(--dur-1); }
+.pd-next.m-pressed { background: var(--panel-hover); transition-duration: var(--dur-1); }
 .pd-next .nx { flex: 1; min-width: 0; }
 .pd-next .lb { display: block; color: var(--accent); font-size: 13px; font-weight: 700; line-height: 18px; }
 .pd-next .tt2 {
@@ -711,7 +711,7 @@ onBeforeRouteUpdate(to => {
   background: var(--bg);
 }
 .pd-read { margin-right: auto; overflow: hidden; color: var(--t2); font-size: 14px; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.pd-share { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); transition: background-color var(--dur-2) var(--ease-out); }
+.pd-share { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--bdr-strong); transition: background-color var(--dur-2) var(--ease-out); }
 .pd-share svg { width: 19px; height: 19px; stroke-width: 1.9; }
 .pd-share.m-pressed { background: var(--chip); transition-duration: var(--dur-1); }
 .pd-fav {
@@ -737,7 +737,7 @@ onBeforeRouteUpdate(to => {
 .pd-fav.on svg { fill-opacity: 1; }
 
 /* ---------- 骨架 ---------- */
-.sk { border-radius: 6px; background: #161616; animation: sk 1.2s ease-in-out infinite; }
+.sk { border-radius: 6px; background: var(--sk); animation: sk 1.2s ease-in-out infinite; }
 .pd-av.sk { border-radius: 50%; }
 .sk-l { height: 16px; }
 .sk-s { height: 12px; }
@@ -826,13 +826,13 @@ onBeforeRouteUpdate(to => {
 @media (min-width: 1024px) and (hover: hover) {
   .pd-back:hover, .pd-share:hover { background: var(--chip); }
   .pd-author[href]:hover .pd-nm span { text-decoration: underline; text-underline-offset: 3px; }
-  .pd-follow:not(.on):hover { background: #e6e6e6; }
-  .pd-follow.on:hover { background: #1f1f1f; color: var(--t3); }
-  .pd-fav:not(.on):hover { background: rgba(255, 255, 255, .08); }
-  .pd-fav.on:hover { background: #e6e6e6; }
+  .pd-follow:not(.on):hover { background: var(--accent-hover); }
+  .pd-follow.on:hover { background: var(--chip-hover); color: var(--t3); }
+  .pd-fav:not(.on):hover { background: var(--ghost-hover); }
+  .pd-fav.on:hover { background: var(--accent-hover); }
   .pd-tag:hover { text-decoration: underline; text-underline-offset: 4px; }
   .pd-link:hover { text-decoration-color: currentColor; }
-  .pd-next:hover { background: #161616; }
+  .pd-next:hover { background: var(--panel-hover); }
   .pd-video:hover .pl { background: rgba(20, 20, 20, .72); transform: scale(1.06); }
   .pd-img > :deep(img), .pd-vcv > :deep(img), .pd-half > :deep(img) { transition: opacity var(--dur-3) var(--ease-out), filter var(--dur-3) var(--ease-out), transform var(--dur-4) var(--ease-out); }
   .pd-img > :deep(img.now), .pd-vcv > :deep(img.now), .pd-half > :deep(img.now) { transition: transform var(--dur-4) var(--ease-out); }

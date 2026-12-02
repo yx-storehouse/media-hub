@@ -480,20 +480,20 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .ai { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); transition: border-color .12s, background .12s; }
-.ai.over { border-color: var(--t2); border-style: dashed; background: #1c1c1c; }
+.ai.over { border-color: var(--t2); border-style: dashed; background: var(--tr-on); }
 
 .drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 148px; padding: 20px; border: 1px dashed var(--line-2); border-radius: 7px; color: var(--t2); text-align: center; }
 .drop b { color: var(--t1); font-weight: 600; }
 .drop span { color: var(--t3); font-size: 12px; }
-.drop:hover:not(:disabled) { border-color: #555; background: #1c1c1c; }
+.drop:hover:not(:disabled) { border-color: var(--line-dash-hover); background: var(--tr-on); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
-.tile { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 7px; background: #1f1f1f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); cursor: grab; }
+.tile { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 7px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--bdr-faint); cursor: grab; }
 .ai.disabled .tile { cursor: default; }
 .tile.cover { box-shadow: 0 0 0 2px var(--accent); }
-.tile.broken { box-shadow: inset 0 0 0 1px rgba(255, 107, 107, .5); }
-.tile.cover.broken { box-shadow: 0 0 0 2px var(--accent), inset 0 0 0 1px rgba(255, 107, 107, .5); }
-.tile.is-fail { box-shadow: inset 0 0 0 1px rgba(255, 107, 107, .6); }
+.tile.broken { box-shadow: inset 0 0 0 1px var(--danger-bdr-hi); }
+.tile.cover.broken { box-shadow: 0 0 0 2px var(--accent), inset 0 0 0 1px var(--danger-bdr-hi); }
+.tile.is-fail { box-shadow: inset 0 0 0 1px var(--danger-bdr-hi); }
 .tile.dragging { opacity: .35; }
 /* 落点：在这张前面 / 后面插一条竖线 */
 .tile.drop-before::before, .tile.drop-after::after { content: ''; position: absolute; top: 0; bottom: 0; z-index: 3; width: 3px; border-radius: 2px; background: var(--accent); }
@@ -503,35 +503,36 @@ onBeforeUnmount(() => {
 .img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .tile.broken .img { display: none; }
 .tile.is-up .img, .tile.is-fail .img { opacity: .45; }
-.ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #6a6a6a; font-size: 11.5px; }
+.ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--t3); font-size: 11.5px; }
 .ph span { color: var(--danger); }
 
-.no { position: absolute; top: 5px; left: 5px; z-index: 1; min-width: 20px; height: 18px; padding: 0 5px; border-radius: 9px; background: rgba(0, 0, 0, .66); color: var(--t1); font-size: 11px; line-height: 18px; text-align: center; }
+.no { position: absolute; top: 5px; left: 5px; z-index: 1; min-width: 20px; height: 18px; padding: 0 5px; border-radius: 9px; background: rgba(0, 0, 0, .66); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
 .tile.cover .no { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .foot { position: absolute; right: 0; bottom: 0; left: 0; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 14px 4px 4px 6px; background: linear-gradient(transparent, rgba(0, 0, 0, .75)); opacity: 0; transition: opacity .12s; }
 .size { flex: 1; min-width: 0; overflow: hidden; color: #d6d6d6; font-size: 10.5px; white-space: nowrap; text-overflow: ellipsis; }
-.size.unknown { color: var(--warn); }
+.size.unknown { color: #f0c351; }
 
 .tools { position: absolute; top: 4px; right: 4px; z-index: 2; display: flex; gap: 2px; opacity: 0; transition: opacity .12s; }
 .tile:hover .tools, .tile:focus-within .tools, .tile:hover .foot, .tile:focus-within .foot { opacity: 1; }
 /* 拖动中不显示按钮（拖动的影子和落点都更干净） */
 .tile.dragging .tools, .tile.dragging .foot { opacity: 0; }
-.tb { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: rgba(0, 0, 0, .72); color: var(--t1); }
+.tb { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: rgba(0, 0, 0, .72); color: #fff; }
 .tb:hover:not(:disabled) { background: #000; }
-.tb.x:hover:not(:disabled) { color: var(--danger); }
+.tb.x:hover:not(:disabled) { color: #ff6b6b; }
 .tb:disabled { opacity: .35; }
 
-.up { position: absolute; right: 8px; bottom: 8px; left: 8px; z-index: 1; display: flex; align-items: center; gap: 6px; color: var(--t1); font-size: 11px; }
-.up .progress { flex: 1; }
+.up { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; display: flex; align-items: center; gap: 6px; padding: 14px 8px 8px; background: linear-gradient(transparent, rgba(0, 0, 0, .72)); color: #fff; font-size: 11px; }
+.up .progress { flex: 1; background: rgba(255, 255, 255, .22); }
+.up .progress > i { background: #fff; }
 /* 原因最多三行（完整的在格子的悬停提示里），按钮靠右在最下面；底下压暗一点让红字看得清 */
 .fail { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 6px 6px; background: linear-gradient(transparent, rgba(0, 0, 0, .82) 40%); }
-.fail-t { display: -webkit-box; max-width: 100%; overflow: hidden; color: var(--danger); font-size: 11px; line-height: 1.35; word-break: break-all; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
-.fail-b { flex: none; align-self: flex-end; height: 22px; padding: 0 8px; border-radius: 5px; background: rgba(0, 0, 0, .72); color: var(--t1); font-size: 11.5px; }
+.fail-t { display: -webkit-box; max-width: 100%; overflow: hidden; color: #ff8080; font-size: 11px; line-height: 1.35; word-break: break-all; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.fail-b { flex: none; align-self: flex-end; height: 22px; padding: 0 8px; border-radius: 5px; background: rgba(0, 0, 0, .72); color: #fff; font-size: 11.5px; }
 .fail-b:hover:not(:disabled) { background: #000; }
 
 .add { aspect-ratio: 1; }
 .add-b { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 100%; border: 1px dashed var(--line-2); border-radius: 7px; color: var(--t2); font-size: 12px; }
-.add-b:hover { border-color: #555; color: var(--t1); }
+.add-b:hover { border-color: var(--line-dash-hover); color: var(--t1); }
 
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .sum { color: var(--t3); }

@@ -83,7 +83,7 @@ const bg = computed(() => (props.fallback && !covered.value ? { backgroundImage:
 .cover {
   position: relative;
   overflow: hidden;
-  background-color: #161616;
+  background-color: var(--cover-bg);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;

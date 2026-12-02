@@ -32,7 +32,7 @@ defineProps({
 
 <style scoped>
 /* 按手机宽度（402px）等比缩放：4 张 1:2 的竖图，整体高度是宽度的一半，和前台 200px 高的头图一致 */
-.hero { position: relative; width: 100%; max-width: 402px; overflow: hidden; border-radius: 8px; background: #161616; box-shadow: inset 0 0 0 1px var(--line); }
+.hero { position: relative; width: 100%; max-width: 402px; overflow: hidden; border-radius: 8px; background: #161616; box-shadow: inset 0 0 0 1px var(--line); --panel-2: #1a1a1a; --ph-ic: #4a4a4a; }
 .mos { display: flex; }
 .cell { position: relative; flex: 1; min-width: 0; }
 .cell :deep(.thumb) { border-radius: 0; box-shadow: none; }
@@ -43,9 +43,9 @@ defineProps({
   background: linear-gradient(180deg, rgba(0, 0, 0, .18) 0%, rgba(10, 10, 10, 0) 35%, rgba(10, 10, 10, .78) 78%, rgba(10, 10, 10, .95) 100%);
   pointer-events: none;
 }
-.no { position: absolute; top: 6px; left: 6px; z-index: 1; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(0, 0, 0, .55); color: var(--t2); font-size: 11px; }
-.auto { position: absolute; top: 34%; left: 50%; z-index: 1; padding: 1px 6px; border: 1px dashed #444; border-radius: 4px; color: var(--t3); font-size: 11px; transform: translateX(-50%); white-space: nowrap; }
+.no { position: absolute; top: 6px; left: 6px; z-index: 1; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #d8d8d8; font-size: 11px; }
+.auto { position: absolute; top: 34%; left: 50%; z-index: 1; padding: 1px 6px; border: 1px dashed rgba(255, 255, 255, .28); border-radius: 4px; color: rgba(255, 255, 255, .55); font-size: 11px; transform: translateX(-50%); white-space: nowrap; }
 .info { position: absolute; right: 14px; bottom: 11px; left: 14px; z-index: 2; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.info b { font-size: 16px; font-weight: 700; line-height: 22px; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+.info b { color: #fff; font-size: 16px; font-weight: 700; line-height: 22px; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
 .st { color: #d8d8d8; font-size: 12px; }
 </style>

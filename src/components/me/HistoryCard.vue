@@ -89,8 +89,8 @@ function onClick(e) {
 .hc-link:focus-visible { border-radius: 14px; outline-offset: 4px; }
 
 /* 进度条：封面底部，白色是看过的部分（刚开始看的不画） */
-.hc-track { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 4px; background: rgba(255, 255, 255, .22); }
-.hc-bar { display: block; height: 100%; background: var(--accent); }
+.hc-track { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 4px; background: rgba(0, 0, 0, .35); }
+.hc-bar { display: block; height: 100%; background: #fff; }
 /* 有进度条时角标往上挪一点，不贴着进度条 */
 .hc-track ~ .dur { bottom: 10px; }
 
@@ -130,7 +130,7 @@ function onClick(e) {
   padding: 0 20px;
   border-radius: 10px;
   background: var(--panel);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+  box-shadow: inset 0 0 0 1px var(--bdr-sm);
   color: var(--t2);
   font-size: 13px;
   line-height: 20px;
@@ -151,7 +151,7 @@ function onClick(e) {
 @supports not (aspect-ratio: 1 / 1) {
   .hc-undo { bottom: 0; }
 }
-.undo { flex: none; height: 32px; padding: 0 18px; border-radius: 16px; background: #222; color: var(--t1); font-size: 13px; font-weight: 600; transition: opacity var(--dur-1) var(--ease-out); }
+.undo { flex: none; height: 32px; padding: 0 18px; border-radius: 16px; background: var(--ctrl); color: var(--t1); font-size: 13px; font-weight: 600; transition: opacity var(--dur-1) var(--ease-out); }
 .undo:active { opacity: .6; }
 .undo:disabled { opacity: .5; }
 
@@ -180,6 +180,6 @@ function onClick(e) {
   }
   .hc-del:hover { background: rgba(0, 0, 0, .66); }
   .undo { transition: background-color var(--dur-2) var(--ease-out), opacity var(--dur-1) var(--ease-out); }
-  .undo:not(:disabled):hover { background: #2a2a2a; }
+  .undo:not(:disabled):hover { background: var(--ctrl-hover); }
 }
 </style>

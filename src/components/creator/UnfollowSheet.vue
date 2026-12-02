@@ -32,7 +32,7 @@ function confirm() {
 .uf-text { margin: -4px 0 16px; color: var(--t2); font-size: 13px; line-height: 20px; }
 .uf-btns { display: flex; flex-direction: column; gap: 10px; }
 .uf-btns button { height: 46px; border-radius: 10px; font-size: 15px; }
-.uf-ok { background: var(--chip); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); color: #ff7a7a; font-weight: 600; }
+.uf-ok { background: var(--chip); box-shadow: inset 0 0 0 1px var(--bdr-sm); color: var(--danger); font-weight: 600; }
 .uf-no { background: var(--chip); color: var(--t1); }
 .uf-btns button { transition: filter var(--dur-1) var(--ease-out); }
 .uf-btns button:active { filter: brightness(.9); }

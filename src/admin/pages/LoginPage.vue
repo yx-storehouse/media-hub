@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { session, login, safeRedirect } from '../auth'
+import { isLight, toggleTheme } from '../composables/useTheme'
 import ABtn from '../components/ABtn.vue'
 import AIcon from '../components/AIcon.vue'
 import FormField from '../components/FormField.vue'
@@ -48,6 +49,10 @@ onMounted(() => uidEl.value?.focus())
 
 <template>
   <div class="login">
+    <button type="button" class="theme-btn" :title="isLight ? '切换到深色外观' : '切换到浅色外观'" :aria-label="isLight ? '切换到深色外观' : '切换到浅色外观'" @click="toggleTheme">
+      <AIcon :name="isLight ? 'moon' : 'sun'" :size="15" />
+      <span>{{ isLight ? '深色' : '浅色' }}</span>
+    </button>
     <form class="box" novalidate @submit.prevent="submit">
       <div class="brand">
         <span class="logo" aria-hidden="true">R</span>
@@ -80,13 +85,15 @@ onMounted(() => uidEl.value?.focus())
 </template>
 
 <style scoped>
-.login { display: grid; min-height: 100vh; place-items: center; padding: 24px 16px; background: radial-gradient(1200px 600px at 50% -10%, #1a1a1a, var(--bg) 60%); }
+.login { position: relative; display: grid; min-height: 100vh; place-items: center; padding: 24px 16px; background: radial-gradient(1200px 600px at 50% -10%, var(--login-glow), var(--bg) 60%); }
+.theme-btn { position: fixed; top: 16px; right: 16px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--t2); font-size: 12.5px; transition: background .12s, border-color .12s, color .12s; }
+.theme-btn:hover { border-color: var(--line-2); background: var(--hover); color: var(--t1); }
 .box { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 380px; padding: 30px 28px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); }
 .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
 .logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 21px; font-weight: 800; }
 h1 { font-size: 18px; font-weight: 650; }
 .brand p { margin-top: 2px; font-size: 12.5px; }
-.err { display: flex; align-items: flex-start; gap: 7px; padding: 9px 11px; border: 1px solid rgba(255, 107, 107, .35); border-radius: 7px; background: rgba(255, 107, 107, .08); color: var(--danger); line-height: 1.5; }
+.err { display: flex; align-items: flex-start; gap: 7px; padding: 9px 11px; border: 1px solid var(--danger-bdr); border-radius: 7px; background: var(--danger-bg); color: var(--danger); line-height: 1.5; }
 .err svg { margin-top: 2px; }
 .pwd { position: relative; }
 .pwd :deep(.a-input) { padding-right: 38px; }

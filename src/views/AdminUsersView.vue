@@ -221,17 +221,17 @@ onMounted(load)
 .line1 { display: flex; align-items: center; gap: 6px; }
 .name { font-size: 15px; font-weight: 600; }
 .badge { height: 16px; padding: 0 6px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-style: normal; line-height: 16px; font-weight: 600; }
-.badge.off { background: #333; color: #bbb; }
-.badge.me { background: transparent; color: var(--t2); box-shadow: inset 0 0 0 1px #3a3a3a; }
+.badge.off { background: var(--sw-off); color: var(--t3); }
+.badge.me { background: transparent; color: var(--t2); box-shadow: inset 0 0 0 1px var(--clr-bg); }
 .line2 { margin-top: 3px; color: var(--t2); font-size: 12px; line-height: 17px; }
 
 .ops { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.op { position: relative; height: 26px; padding: 0 10px; border-radius: 13px; background: #1e1e1e; color: var(--t3); font-size: 12px; }
+.op { position: relative; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--soft); color: var(--t3); font-size: 12px; }
 /* 按钮只有 26px 高：能点的范围往四周各撑 4px（按钮之间 8px 的一半，相邻的不抢） */
 .op::after { content: ''; position: absolute; inset: -4px; }
 .op:disabled { opacity: .35; }
-.op.danger { color: #ff8080; }
-.op:active:not(:disabled) { background: #262626; }
+.op.danger { color: var(--danger-err); }
+.op:active:not(:disabled) { background: var(--soft-hover); }
 
 .tip { margin: 14px 18px 0; color: var(--t2); font-size: 12px; line-height: 18px; }
 
@@ -275,8 +275,8 @@ onMounted(load)
 @media (min-width: 1024px) and (hover: hover) {
   .add-btn, .op, .roles button, .submit { transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out); }
   .add-btn:hover, .submit:not(:disabled):hover { opacity: .88; }
-  .op:not(:disabled):hover { background: #262626; color: var(--t1); }
-  .op.danger:not(:disabled):hover { color: #ff9a9a; }
-  .roles button:not(.on):hover { background: #1f1f1f; color: var(--t3); }
+  .op:not(:disabled):hover { background: var(--soft-hover); color: var(--t1); }
+  .op.danger:not(:disabled):hover { color: var(--danger-hover); }
+  .roles button:not(.on):hover { background: var(--chip-hover); color: var(--t3); }
 }
 </style>

@@ -122,8 +122,8 @@ async function submit() {
 .rb { display: flex; flex-direction: column; gap: 16px; }
 .srcs { display: flex; flex-direction: column; gap: 6px; }
 .src { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 8px; cursor: pointer; transition: border-color .12s, background .12s; }
-.src:hover:not(.off) { border-color: #4a4a4a; }
-.src.on { border-color: var(--accent); background: #1b1b1b; }
+.src:hover:not(.off) { border-color: var(--line-hover); }
+.src.on { border-color: var(--accent); background: var(--tr-on); }
 .src.off { opacity: .5; cursor: not-allowed; }
 .src input { flex: none; margin-top: 2px; accent-color: var(--accent); }
 .src-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }

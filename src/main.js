@@ -9,11 +9,14 @@ import { installPress } from './components/motion/press'
 import { toast } from './composables/useToast'
 import { isChunkError } from './utils/chunkRetry'
 import { installMainFocus } from './composables/useMainFocus'
+import { initTheme } from './composables/useTheme'
 
 import './styles/tokens.css'
 import './styles/motion.css'
 import './styles/base.css'
 import './styles/common.css'
+
+initTheme()
 
 const app = createApp(App)
 app.use(createPinia())

@@ -46,7 +46,7 @@ const ttl = computed(() => props.title || (isError.value ? '加载失败' : '暂
 .empty.compact { padding: 28px 16px; }
 .ico { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 14px; border-radius: 50%; background: var(--panel-2); color: var(--t2); box-shadow: inset 0 0 0 1px var(--line); }
 .compact .ico { width: 42px; height: 42px; margin-bottom: 10px; }
-.error .ico { background: rgba(255, 107, 107, .08); color: var(--danger); box-shadow: inset 0 0 0 1px rgba(255, 107, 107, .25); }
+.error .ico { background: var(--danger-bg); color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger-bdr); }
 .ttl { color: var(--t1); font-size: 14.5px; font-weight: 600; }
 .compact .ttl { font-size: 13.5px; }
 /* 宽一点 + 均衡断行，避免最后一行只剩一个字 */

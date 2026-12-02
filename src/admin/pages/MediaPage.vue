@@ -669,13 +669,13 @@ const onRowClick = row => { if (row.type === 'dir') goDir(row.path) }
 .mp-body.busy { opacity: .6; }
 .list-wrap { display: flex; flex-direction: column; min-height: 0; }
 .nm { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; }
-.nm-ico { display: grid; flex: none; place-items: center; width: 44px; height: 33px; border-radius: 6px; background: #1a1a1a; color: var(--t3); }
+.nm-ico { display: grid; flex: none; place-items: center; width: 44px; height: 33px; border-radius: 6px; background: var(--panel-2); color: var(--t3); }
 .nm-ico.dir { color: var(--t2); }
 .nm .title-link { min-width: 0; max-width: 420px; }
 .list-wrap :deep(tr.is-dir) { cursor: pointer; }
 
 .drop-hint { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .55); pointer-events: none; }
-.drop-box { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(520px, 100%); padding: 40px 24px; border: 2px dashed rgba(255, 255, 255, .6); border-radius: 14px; background: rgba(18, 18, 18, .92); color: var(--t1); text-align: center; }
+.drop-box { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(520px, 100%); padding: 40px 24px; border: 2px dashed var(--drop-box-bdr); border-radius: 14px; background: var(--drop-box-bg); color: var(--t1); text-align: center; }
 .drop-box b { font-size: 15px; }
 .drop-box span { color: var(--t2); font-size: 12.5px; }
 .fade-enter-active, .fade-leave-active { transition: opacity .12s; }

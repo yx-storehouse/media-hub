@@ -1,16 +1,40 @@
-/* Design tokens — monochrome theme: black surfaces, white accent, neutral greys. */
+/* Design tokens — monochrome theme: dark default (:root) and crisp white theme (:root[data-theme="light"]). */
 :root {
+  color-scheme: dark;
+  --body-bg: #000;
   --bg: #0a0a0a;
+  --bg-0: rgba(10, 10, 10, 0);
   --panel: #111111;
+  --panel-press: #121212;
+  --panel-hover: #171717;
+  --panel-hover-2: #191919;
+  --sheet: #151515;
   --chip: #161616;
+  --chip-hover: #1f1f1f;
   --line: #1c1c1c;
+  --line-2: #242424;
+  --line-strong: #2a2a2a;
   --field: #1a1a1a;
+  --field-focus: #141414;
+  --field-press: #202020;
+  --soft: #1e1e1e;
+  --soft-hover: #262626;
+  --ctrl: #222222;
+  --ctrl-hover: #2a2a2a;
+  --menu-hover: #232323;
+  --menu-x-hover: #303030;
+  --sw-off: #333333;
+  --clr-bg: #3a3a3a;
   --accent: #ffffff;
+  --accent-hover: #dcdcdc;
   --on-accent: #0a0a0a;
   --t1: #ffffff;
   --t2: #8c8c8c;
   --t3: #e6e6e6;
   --t-card: #9a9a9a;
+  --t-meta: #7a7a7a;
+  --t-chip: #a3a3a3;
+  --t-tag: #b5b5b5;
   --tag: #a6a6a6;
   /*
    * 小号的次要文字（时间、简介、空状态的副标题、「已看完」这类）：比 --t2 暗一档，但在页面底色 / 面板 / 弹层上
@@ -19,14 +43,175 @@
   --t-sub: #808080;
   /* 输入框的占位字：在输入框底色上 ≥ 4.5:1（--field #1a1a1a 上 5.0、#1f1f1f 上 4.8、#141414 上 5.3） */
   --t-ph: #8a8a8a;
+  --t-more: #d4d4d4;
+  --t-go: #5a5a5a;
+  --t-dot: #575757;
+  --t-del: #6e6e6e;
+  --t-em: #4a4a4a;
   /* 弹层（#151515）里没选中的选项（倍速、全部分类，styles/common.css 的 .opt）：比弹层亮一档；--t2 的字在上面 4.6:1 */
   --opt: #242424;
+  --opt-hover: #2c2c2c;
+
+  /* 危险 / 校验错误（保持红色） */
+  --danger: #ff7a7a;
+  --danger-err: #ff8080;
+  --danger-hover: #ff9a9a;
+  --danger-ring: rgba(255, 128, 128, .55);
+
+  /* 细描边与悬停底色 */
+  --bdr-faint: rgba(255, 255, 255, .02);
+  --bdr-subtle: rgba(255, 255, 255, .035);
+  --bdr-xs: rgba(255, 255, 255, .04);
+  --bdr-sm: rgba(255, 255, 255, .06);
+  --bdr: rgba(255, 255, 255, .07);
+  --bdr-card: rgba(255, 255, 255, .09);
+  --bdr-md: rgba(255, 255, 255, .12);
+  --bdr-hi: rgba(255, 255, 255, .14);
+  --bdr-strong: rgba(255, 255, 255, .18);
+  --bdr-focus: rgba(255, 255, 255, .28);
+  --av-ring: rgba(255, 255, 255, .3);
+  --link-u: rgba(255, 255, 255, .4);
+  --focus-ring: rgba(255, 255, 255, .9);
+  --side-hover: rgba(255, 255, 255, .03);
+  --ghost-hover: rgba(255, 255, 255, .08);
+
+  /* 阴影、遮罩、滚动条 */
+  --mask: rgba(0, 0, 0, .55);
+  --pop-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 16px 48px rgba(0, 0, 0, .6);
+  --sheet-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 16px 48px rgba(0, 0, 0, .5);
+  --page-shadow: -1px 0 0 rgba(255, 255, 255, .07), -16px 0 40px rgba(0, 0, 0, .6);
+  --edge-line: rgba(255, 255, 255, .09);
+  --edge-shadow: rgba(0, 0, 0, .42);
+  --sb: #2e2e2e;
+  --sb-hover: #474747;
+
+  /* 骨架、封面底色、占位渐变 */
+  --sk: #161616;
+  --sk-2: #1a1a1a;
+  --shimmer-hi: rgba(255, 255, 255, .055);
+  --cover-bg: #161616;
+  --art-a: #2b2b2b;
+  --art-b: #151515;
+  --art-glow: rgba(255, 255, 255, .13);
+
+  /* 特殊组件（滑块文字 difference 混合、底部导航光点、头图渐变、提示条、榜单胶囊） */
+  --chip-lb: #b9b9b9;
+  --dchip-lb: #a2a2a2;
+  --tb-off: .53;
+  --dot-glow: 0 0 4px rgba(255, 255, 255, .55), 0 0 10px rgba(255, 255, 255, .2);
+  --rank-bg: linear-gradient(90deg, #191919, #111);
+  --banner-scrim: linear-gradient(180deg, rgba(0, 0, 0, .34) 0%, rgba(10, 10, 10, .08) 38%, rgba(10, 10, 10, .62) 82%, var(--bg) 100%);
+  --toast-bg: rgba(38, 38, 38, .94);
+  --toast-fg: #ffffff;
+  --toast-shadow: none;
+  --pull-bg: rgba(30, 30, 30, .92);
+  --pull-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+
   /* filter applied to photos: `none` keeps their colours, `grayscale(1)` makes them black-and-white too */
   --media: none;
   --tabbar-h: 61px;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 白色主题（浅色极简黑白灰，所有文字对比度 ≥ 4.5:1） */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --body-bg: #f0f0f0;
+  --bg: #ffffff;
+  --bg-0: rgba(255, 255, 255, 0);
+  --panel: #f6f6f6;
+  --panel-press: #eeeeee;
+  --panel-hover: #efefef;
+  --panel-hover-2: #efefef;
+  --sheet: #ffffff;
+  --chip: #f2f2f2;
+  --chip-hover: #e6e6e6;
+  --line: #ebebeb;
+  --line-2: #e5e5e5;
+  --line-strong: #dcdcdc;
+  --field: #f2f2f2;
+  --field-focus: #ffffff;
+  --field-press: #e8e8e8;
+  --soft: #efefef;
+  --soft-hover: #e2e2e2;
+  --ctrl: #eeeeee;
+  --ctrl-hover: #e2e2e2;
+  --menu-hover: #f2f2f2;
+  --menu-x-hover: #e0e0e0;
+  --sw-off: #d4d4d4;
+  --clr-bg: #c2c2c2;
+  --accent: #111111;
+  --accent-hover: #2b2b2b;
+  --on-accent: #ffffff;
+  --t1: #111111;
+  --t2: #666666;
+  --t3: #2c2c2c;
+  --t-card: #2c2c2c;
+  --t-meta: #6e6e6e;
+  --t-chip: #555555;
+  --t-tag: #4a4a4a;
+  --tag: #525252;
+  --t-sub: #707070;
+  --t-ph: #6e6e6e;
+  --t-more: #444444;
+  --t-go: #a3a3a3;
+  --t-dot: #c0c0c0;
+  --t-del: #767676;
+  --t-em: #bcbcbc;
+  --opt: #f2f2f2;
+  --opt-hover: #e5e5e5;
+
+  --danger: #cf222e;
+  --danger-err: #cf222e;
+  --danger-hover: #a40e26;
+  --danger-ring: rgba(207, 34, 46, .5);
+
+  --bdr-faint: rgba(0, 0, 0, .05);
+  --bdr-subtle: rgba(0, 0, 0, .06);
+  --bdr-xs: rgba(0, 0, 0, .06);
+  --bdr-sm: rgba(0, 0, 0, .08);
+  --bdr: rgba(0, 0, 0, .09);
+  --bdr-card: rgba(0, 0, 0, .12);
+  --bdr-md: rgba(0, 0, 0, .14);
+  --bdr-hi: rgba(0, 0, 0, .16);
+  --bdr-strong: rgba(0, 0, 0, .2);
+  --bdr-focus: rgba(0, 0, 0, .36);
+  --av-ring: rgba(0, 0, 0, .12);
+  --link-u: rgba(0, 0, 0, .35);
+  --focus-ring: rgba(17, 17, 17, .9);
+  --side-hover: rgba(0, 0, 0, .04);
+  --ghost-hover: rgba(0, 0, 0, .06);
+
+  --mask: rgba(0, 0, 0, .36);
+  --pop-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 14px 40px rgba(0, 0, 0, .12);
+  --sheet-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 16px 48px rgba(0, 0, 0, .14);
+  --page-shadow: -1px 0 0 rgba(0, 0, 0, .07), -16px 0 36px rgba(0, 0, 0, .14);
+  --edge-line: rgba(0, 0, 0, .08);
+  --edge-shadow: rgba(0, 0, 0, .06);
+  --sb: #d4d4d4;
+  --sb-hover: #b0b0b0;
+
+  --sk: #ebebeb;
+  --sk-2: #e4e4e4;
+  --shimmer-hi: rgba(255, 255, 255, .68);
+  --cover-bg: #ebebeb;
+  --art-a: #e6e6e6;
+  --art-b: #f4f4f4;
+  --art-glow: rgba(255, 255, 255, .72);
+
+  --chip-lb: #9d9d9d;
+  --dchip-lb: #8c8c8c;
+  --tb-off: .64;
+  --dot-glow: 0 0 3px rgba(0, 0, 0, .18);
+  --rank-bg: linear-gradient(90deg, #f4f4f4, #fafafa);
+  --banner-scrim: linear-gradient(180deg, rgba(0, 0, 0, .28) 0%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .65) 84%, var(--bg) 100%);
+  --toast-bg: rgba(24, 24, 24, .92);
+  --toast-fg: #ffffff;
+  --toast-shadow: 0 6px 20px rgba(0, 0, 0, .14);
+  --pull-bg: rgba(255, 255, 255, .96);
+  --pull-shadow: 0 2px 12px rgba(0, 0, 0, .12), 0 0 0 1px rgba(0, 0, 0, .06);
 }
 
 /*

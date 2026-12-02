@@ -1,5 +1,6 @@
 <script setup>
 import { deskSide, toggleDeskSide } from '@/composables/useDeskSide'
+import { isLight, toggleTheme } from '@/composables/useTheme'
 import { useDeskNav } from './deskNav'
 import AppLogo from '@/components/AppLogo.vue'
 import Icon from '@/components/Icon.vue'
@@ -40,7 +41,18 @@ const HOME = { tab: 'home' }
       </a>
     </div>
     <div class="dt-c"><DeskSearch /></div>
-    <div class="dt-r"><DeskAccount /></div>
+    <div class="dt-r">
+      <button
+        type="button"
+        class="dt-theme"
+        :aria-label="isLight ? '切换为深色主题' : '切换为浅色主题'"
+        :title="isLight ? '切换为深色主题' : '切换为浅色主题'"
+        @click="toggleTheme"
+      >
+        <Icon :name="isLight ? 'moon' : 'sun'" />
+      </button>
+      <DeskAccount />
+    </div>
   </header>
 </template>
 
@@ -93,10 +105,21 @@ const HOME = { tab: 'home' }
 .dt-logo .logo { width: 44px; height: 31px; }
 .dt-word { color: var(--t1); font-size: 20px; font-weight: 700; letter-spacing: -.3px; line-height: 1; }
 .dt-c { display: flex; justify-content: center; min-width: 0; padding: 0 24px; }
-.dt-r { display: flex; align-items: center; justify-content: flex-end; min-width: 0; }
+.dt-r { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+.dt-theme {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--t3);
+  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+.dt-theme svg { width: 20px; height: 20px; }
 
 @media (hover: hover) {
-  .dt-menu:hover { background: var(--chip); color: var(--t1); }
+  .dt-menu:hover, .dt-theme:hover { background: var(--chip); color: var(--t1); }
   .dt-logo:hover { opacity: .82; }
 }
 </style>

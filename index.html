@@ -14,6 +14,20 @@
       }
     </script>
     <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      /* 首帧前按本机偏好设好浅色主题，避免冷启动 / 刷新时先闪一下黑底 */
+      (function () {
+        try {
+          var m = localStorage.getItem('reel:theme')
+          var light = m === 'light' || (m === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)
+          if (light) {
+            document.documentElement.dataset.theme = 'light'
+            var tc = document.querySelector('meta[name="theme-color"]')
+            if (tc) tc.setAttribute('content', '#ffffff')
+          }
+        } catch (e) {}
+      })()
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

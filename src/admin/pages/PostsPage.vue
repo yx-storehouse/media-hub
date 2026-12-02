@@ -317,7 +317,7 @@ const subtitle = computed(() => (loaded.value ? `共 ${fmtNum(total.value)} 条`
 /* 单元格里的长名字用 max-width 截断（列宽减去内边距），不把列撑宽 */
 .who { display: flex; flex-direction: column; max-width: 76px; line-height: 1.4; }
 .st { display: inline-flex; align-items: center; gap: 2px; }
-.hot { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; color: #3d3d3d; }
+.hot { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; color: var(--hot-off); }
 .hot:hover:not(:disabled) { background: var(--hover); color: var(--t2); }
 .hot.on { color: var(--warn); }
 .hot:disabled { opacity: .5; }

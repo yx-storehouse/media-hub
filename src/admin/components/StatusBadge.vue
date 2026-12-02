@@ -42,12 +42,12 @@ const info = computed(() => MAP[props.kind][Number(props.status)] || [String(pro
   vertical-align: middle;
 }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-/* 已发布：深色底白字，最醒目 */
-.on { background: #262626; color: var(--t1); box-shadow: inset 0 0 0 1px #3a3a3a; }
+/* 已发布：强调底，最醒目 */
+.on { background: var(--chip-2); color: var(--t1); box-shadow: inset 0 0 0 1px var(--line-2); }
 .on .dot { background: var(--ok); }
 /* 草稿：灰 */
 .draft { background: transparent; color: var(--t2); box-shadow: inset 0 0 0 1px var(--line-2); }
 .draft .dot { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
-/* 下架 / 停用：更暗 */
-.off { background: transparent; color: var(--t3); box-shadow: inset 0 0 0 1px #2a2a2a; }
+/* 下架 / 停用：更弱 */
+.off { background: transparent; color: var(--t3); box-shadow: inset 0 0 0 1px var(--line); }
 </style>

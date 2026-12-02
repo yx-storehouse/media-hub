@@ -226,7 +226,7 @@ load()
   height: 30px;
   border-radius: 8px;
   background: var(--chip);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .035);
+  box-shadow: inset 0 0 0 1px var(--bdr-subtle);
   color: var(--t2);
   font-size: 12.5px;
   font-weight: 500;
@@ -239,7 +239,7 @@ load()
 [data-slider] > .dchip.on { background: transparent; }
 .dchip .lb { position: relative; z-index: 2; transition: opacity var(--dur-1) var(--ease-out); }
 /* 日期字用 difference 混合：白底滑到哪里哪里的字反成黑的，滑动途中都看得清（#a2 叠在灰底上 = 原来的 #8c）；角标不混合 */
-[data-slider] > .dchip .lb { color: #a2a2a2; mix-blend-mode: difference; }
+[data-slider] > .dchip .lb { color: var(--dchip-lb); mix-blend-mode: difference; }
 /* 一变成选中就是满的白 / 黑：按下时调暗的那一下不带进滑动里 */
 [data-slider] > .dchip.on .lb { color: #fff; opacity: 1; transition: none; }
 /* 按下时把字调暗（不缩放：缩放会让文字跑到白底下面去） */
@@ -324,9 +324,9 @@ load()
 }
 @media (min-width: 1024px) and (hover: hover) {
   /* 日期字是 difference 混合：灰底变亮时字要换成白色才是跟着变亮（|#ff - #1f| ≈ #e0），照旧用 #a2 反而变暗 */
-  .dchip:not(.on):hover { background: #1f1f1f; }
+  .dchip:not(.on):hover { background: var(--chip-hover); }
   [data-slider] > .dchip:not(.on):hover .lb { color: #fff; }
   .dchip .lb { transition: opacity var(--dur-1) var(--ease-out), color var(--dur-2) var(--ease-out); }
-  .rp:not(.on):hover { background: #1f1f1f; color: var(--t3); }
+  .rp:not(.on):hover { background: var(--chip-hover); color: var(--t3); }
 }
 </style>

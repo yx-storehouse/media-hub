@@ -77,7 +77,7 @@ const videos = computed(() => {
   padding: 24px 20px 20px;
   border-radius: 12px;
   background: var(--panel);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
+  box-shadow: inset 0 0 0 1px var(--bdr-xs);
   text-align: center;
 }
 .fc-link { display: flex; flex: 1 0 auto; flex-direction: column; align-items: center; width: 100%; min-width: 0; }
@@ -86,7 +86,7 @@ const videos = computed(() => {
 .fc-link:focus-visible { outline: 0; }
 .fc-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
 
-.fc-av { flex: none; width: 64px; height: 64px; border-radius: 50%; background-color: #1a1a1a; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); filter: var(--media); }
+.fc-av { flex: none; width: 64px; height: 64px; border-radius: 50%; background-color: var(--field); box-shadow: 0 0 0 1px var(--bdr); filter: var(--media); }
 .fc-nm { display: flex; justify-content: center; align-items: center; gap: 6px; max-width: 100%; margin-top: 12px; color: var(--t1); font-size: 16px; font-weight: 600; line-height: 24px; }
 .fc-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fc-nm .vf { display: flex; flex: none; }
@@ -128,11 +128,11 @@ const videos = computed(() => {
   font-size: 14px;
   font-weight: 700;
 }
-.fc-btn.on { background: #1f1f1f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); color: var(--t2); }
+.fc-btn.on { background: var(--chip-hover); box-shadow: inset 0 0 0 1px var(--bdr-md); color: var(--t2); }
 
 /* ---- 骨架 ---- */
 .fc-skel { cursor: default; }
-.sk { border-radius: 6px; background: #1a1a1a; animation: sk 1.2s ease-in-out infinite; }
+.sk { border-radius: 6px; background: var(--sk-2); animation: sk 1.2s ease-in-out infinite; }
 /* 头像、按钮的骨架和真的一样是圆的 / 胶囊（上面 .sk 的 6px 圆角写在后面，会盖掉 .fc-av / .fc-btn 自己的圆角） */
 .fc-av.sk { border-radius: 50%; box-shadow: none; }
 /* 每条的高度 + 上下边距和真卡片那一行文字一样（名字 12 + 24、@名字 2 + 20、数据 8 + 20、简介 8 + 两行 20），条落在文字的位置上 */
@@ -141,7 +141,7 @@ const videos = computed(() => {
 .sk-s { width: 52%; height: 12px; margin: 12px 0 4px; }
 .sk-b1 { width: 80%; height: 12px; margin-top: 12px; }
 .sk-b2 { width: 56%; height: 12px; margin: 8px 0 4px; }
-.fc-btn.sk { width: 96px; border-radius: 18px; background: #1a1a1a; }
+.fc-btn.sk { width: 96px; border-radius: 18px; background: var(--sk-2); }
 @keyframes sk { 50% { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) {
   .sk { animation: none; }
@@ -149,12 +149,12 @@ const videos = computed(() => {
 
 @media (hover: hover) {
   .fc:not(.fc-skel) { transition: background-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
-  .fc:not(.fc-skel):hover { background: #161616; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+  .fc:not(.fc-skel):hover { background: var(--panel-hover); box-shadow: inset 0 0 0 1px var(--bdr); }
   /* 头像在自己的圆里放大一点（和视频卡片的封面一样，只放大照片） */
   .fc-av > :deep(img) { transition: opacity var(--dur-3) var(--ease-out), filter var(--dur-3) var(--ease-out), transform var(--dur-4) var(--ease-out); }
   .fc-av > :deep(img.now) { transition: transform var(--dur-4) var(--ease-out); }
   .fc:hover .fc-av > :deep(img) { transform: scale(1.06); }
-  .fc-btn:not(.on):hover { background: #e6e6e6; }
-  .fc-btn.on:hover { background: #2a2a2a; color: var(--t3); }
+  .fc-btn:not(.on):hover { background: var(--accent-hover); }
+  .fc-btn.on:hover { background: var(--ctrl-hover); color: var(--t3); }
 }
 </style>

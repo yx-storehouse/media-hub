@@ -367,7 +367,7 @@ const lockTip = u => (u.id === meId.value ? '不能对自己执行此操作' : a
 .foot { display: flex; align-items: flex-start; gap: 6px; padding: 12px 0 18px; line-height: 1.6; }
 .foot > svg { flex: none; margin-top: 4px; }
 /* 命令不在「create-」这类连字符处断开：放不下时整段换到下一行（和登录页一样） */
-code { padding: 1px 5px; border-radius: 4px; background: #1d1d1d; color: var(--t2); font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--code-bg); color: var(--t2); font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
 .cmd { white-space: nowrap; }
 /* 负的上下外边距：按钮比文字行高一点，但不把这一行撑高 */
 .copy { display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -2px 0 -2px 2px; border-radius: 5px; color: var(--t3); vertical-align: middle; }

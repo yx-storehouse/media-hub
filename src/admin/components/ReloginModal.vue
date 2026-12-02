@@ -82,7 +82,7 @@ function onOpen(v) {
 <style scoped>
 .rl { gap: 14px; }
 .lead { color: var(--t2); line-height: 1.6; }
-.err { display: flex; align-items: flex-start; gap: 7px; padding: 9px 11px; border: 1px solid rgba(255, 107, 107, .35); border-radius: 7px; background: rgba(255, 107, 107, .08); color: var(--danger); line-height: 1.5; }
+.err { display: flex; align-items: flex-start; gap: 7px; padding: 9px 11px; border: 1px solid var(--danger-bdr); border-radius: 7px; background: var(--danger-bg); color: var(--danger); line-height: 1.5; }
 .err svg { flex: none; margin-top: 2px; }
 .pwd { position: relative; }
 .pwd :deep(.a-input) { padding-right: 38px; }
